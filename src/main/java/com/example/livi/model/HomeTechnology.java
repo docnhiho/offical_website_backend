@@ -16,8 +16,8 @@ public class HomeTechnology {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Session_ID", nullable = false)
-	private Session session;
+	@JoinColumn(name = "Section_ID", nullable = false)
+	private Section session;
 	
 	@ManyToOne
 	@JoinColumn(name = "Tech_Listing_ID", nullable = false)
@@ -35,7 +35,7 @@ public class HomeTechnology {
 
 
 
-	public HomeTechnology(int id, Session session, TechListing techListing, MediaList mediaList,
+	public HomeTechnology(int id, Section session, TechListing techListing, MediaList mediaList,
 			com.example.livi.model.AboutAwardRecognition aboutAwardRecognition) {
 		super();
 		this.id = id;
@@ -57,11 +57,11 @@ public class HomeTechnology {
 		this.id = id;
 	}
 
-	public Session getSession() {
+	public Section getSession() {
 		return session;
 	}
 
-	public void setSession(Session session) {
+	public void setSession(Section session) {
 		this.session = session;
 	}
 

@@ -39,6 +39,7 @@ public class HomeAboutUsController {
 			@RequestParam("subheadline") String subheadline,
 			@RequestParam("ButtonLink") String buttonLink,
 			@RequestParam("Link") String link,
+			@RequestParam("Lang") String lang,
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
@@ -46,6 +47,7 @@ public class HomeAboutUsController {
 			homeAboutUs.setHeadline(headline);
 			homeAboutUs.setSubHeadline(subheadline);
 			homeAboutUs.setButtonLink(buttonLink);
+			homeAboutUs.setLang(lang);
 			homeAboutUs.setLink(link);
 			HomeAboutUs savedEntity = homeAboutUsService.addHomeAboutUs(homeAboutUs, sessionId,
 					fileBytes);
@@ -60,6 +62,7 @@ public class HomeAboutUsController {
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "subheadline", required = false) String subheadline,
 			@RequestParam(value = "ButtonLink", required = false) String ButtonLink,
+			@RequestParam(value = "Lang", required = false) String lang,
 			@RequestParam(value = "Link", required = false) String link,
 
 			@PathVariable int id) throws IOException {
@@ -73,6 +76,7 @@ public class HomeAboutUsController {
 			homeAboutUs.setHeadline(headline);
 			homeAboutUs.setButtonLink(ButtonLink);
 			homeAboutUs.setLink(link);
+			homeAboutUs.setLang(lang);
 			HomeAboutUs updatedEntity = homeAboutUsService.updateHomeAboutUs(id, homeAboutUs, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);
