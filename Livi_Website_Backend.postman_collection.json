@@ -1,0 +1,3201 @@
+{
+	"info": {
+		"_postman_id": "5dc3999c-3d2e-4b2e-9d70-51637b727995",
+		"name": "Livi_Website_Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27997049"
+	},
+	"item": [
+		{
+			"name": "Page",
+			"item": [
+				{
+					"name": "Get Page",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/page",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"page"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Page By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/page/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"page",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Page",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Newss\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/page",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"page"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"nhat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/page/4",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"page",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/page/4",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"page",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Section",
+			"item": [
+				{
+					"name": "Get Section",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/section",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"section"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Session by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/session/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"session",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Section",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "Cover_Banner",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "name",
+									"value": "minhnhat123",
+									"type": "text"
+								},
+								{
+									"key": "headline",
+									"value": "nhat1",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "nhat12",
+									"type": "text"
+								},
+								{
+									"key": "subheadline",
+									"value": "minhnhat",
+									"type": "text"
+								},
+								{
+									"key": "ButtonText",
+									"value": "nhat1234",
+									"type": "text"
+								},
+								{
+									"key": "link",
+									"value": "nhat12345",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/section/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"section",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update section",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "Cover_Banner",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "nhat",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "subheadline",
+									"value": "minhnhat",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "ButtonText",
+									"value": "nhat",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/section/27",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"section",
+								"27"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Session",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/section/27",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"section",
+								"27"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Hero Banner",
+			"item": [
+				{
+					"name": "Get Banner",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/banner",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"banner"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Banner by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/banner/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"banner",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Banner",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "headline",
+									"value": "minhnhat",
+									"type": "text"
+								},
+								{
+									"key": "subheadline",
+									"value": "MinhNhat",
+									"type": "text"
+								},
+								{
+									"key": "buttonText",
+									"value": "123",
+									"type": "text"
+								},
+								{
+									"key": "Link",
+									"value": "12345",
+									"type": "text"
+								},
+								{
+									"key": "Lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/banner/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"banner",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Banner",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/banner/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"banner",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Banner.png"
+								},
+								{
+									"key": "headline",
+									"value": "minhnhat1234",
+									"type": "text"
+								},
+								{
+									"key": "buttonText",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "Link",
+									"value": "nhat1234",
+									"type": "text"
+								},
+								{
+									"key": "Lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/banner/6",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"banner",
+								"6"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Introduction",
+			"item": [
+				{
+					"name": "Get Introduction",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/introduction",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"introduction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Introduction by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/introduction/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"introduction",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Introduction",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"title\": \"nhat2\",\n        \"description\": \"minh nhat2\",\n        \"lang\" : \"vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/introduction/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"introduction",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Introduction",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"title\": \"nhat3\",\n        \"description\": \"minh nhat3\",\n        \"lang\" : \"kor\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/introduction/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"introduction",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Introduction",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/introduction/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"introduction",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CTA Banner",
+			"item": [
+				{
+					"name": "Get CTA Banner",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/ctabanner",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ctabanner"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add CTA Banner",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "coverImage",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/ctabanner/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ctabanner",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get CTA Banner By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/ctabanner/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ctabanner",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update CTA Banner",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "coverImage",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/ctabanner/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ctabanner",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Banner",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/ctabanner/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ctabanner",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Technology Listing",
+			"item": [
+				{
+					"name": "Get Technology Listing",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techlisting",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techlisting"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Technology Listing By Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techlisting/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techlisting",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Technology Listing",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"technologyName\": \"Technology1\",\n        \"link\": null,\n        \"metaDescription\": \"nhat\",\n        \"createdBy\": \"nhat\",\n        \"createdDate\": \"2025-02-01\",\n        \"lang\": \"en\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/techlisting/24",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techlisting",
+								"24"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Technology List",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"technologyName\": \"Technology1\",\n        \"link\": null,\n        \"metaDescription\": \"nhat1\",\n        \"createdBy\": \"nhat\",\n        \"createdDate\": \"2025-02-01\",\n        \"lang\": \"kor\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/techlisting/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techlisting",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Techonology List",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techlisting/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techlisting",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Technology Development Process",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techdevelopmentprocess",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techdevelopmentprocess"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techdevelopmentprocess/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techdevelopmentprocess",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"headline\": \"nhat2\",\n    \"subHeadline\": \"nhat2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/techdevelopmentprocess/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techdevelopmentprocess",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"headline\": \"nhat3\",\n    \"subHeadline\": \"nhat3\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/techdevelopmentprocess/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techdevelopmentprocess",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techdevelopmentprocess/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techdevelopmentprocess",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tech Key Capability",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techkeycapability",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techkeycapability"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techkeycapability",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techkeycapability"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "headline",
+									"value": "nhat2",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat2",
+									"type": "text"
+								},
+								{
+									"key": "link",
+									"value": "nhat22",
+									"type": "text"
+								},
+								{
+									"key": "Button_Text",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techkeycapability/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techkeycapability",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "link",
+									"value": "minhnhat",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techkeycapability/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techkeycapability",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tech Applied Tech",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techappliedtech",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techappliedtech"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Login.png"
+								},
+								{
+									"key": "name",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techappliedtech/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techappliedtech",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techappliedtech/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techappliedtech",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tech Award",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techaward",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techaward"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Banner.png"
+								},
+								{
+									"key": "name",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techaward/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techaward",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techaward/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techaward",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TechIntroduction",
+			"item": [
+				{
+					"name": "Get",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/techintroduction",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techintroduction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload file",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "icon_display",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "headline",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techintroduction/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techintroduction",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "icon_display",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/techintroduction/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"techintroduction",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tech News",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/technews",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"technews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Banner.png"
+								},
+								{
+									"key": "name",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "nhat123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/technews/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"technews",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/technews/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"technews",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service Listing",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicelisting",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicelisting"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add service listing",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n         \"name\": \"nhat\",\n        \"link\": \"/service-xtalab\",\n        \"description\": \"Lorem ipsum dolor sit amet consectetur.\",\n        \"createBy\": \"Chi Pham\",\n        \"createDate\": \"2025-02-01\",\n        \"lang\": \"en\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/servicelisting/23",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicelisting",
+								"23"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service document banner",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicedocumentbanner",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicedocumentbanner"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service Development Process",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicedevelopmentprocess",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicedevelopmentprocess"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"subHeadline\": \"MinhNhat1\",\n        \"headline\": \"Nhat1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/servicedevelopmentprocess/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicedevelopmentprocess",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicedevelopmentprocess/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicedevelopmentprocess",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service Key Features",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicekeyfeatures",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyfeatures"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "Thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "name",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "link",
+									"value": "nhat12345",
+									"type": "text"
+								},
+								{
+									"key": "ButtonText",
+									"value": "nhat123456789",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyfeatures/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyfeatures",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "ButtonText",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "link",
+									"value": "12213",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyfeatures/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyfeatures",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service Key Advantage",
+			"item": [
+				{
+					"name": "Add",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantages",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantages"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Key Advantages\",\n    \"lang\": \"kor\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantages/20",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantages",
+								"20"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Key Advantages\",\n    \"lang\": \"vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantages/4",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantages",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service Key Advantages Application List",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantagesaplication",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantagesaplication"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "name",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "link",
+									"value": "nhat1",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantagesaplication/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantagesaplication",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "name",
+									"value": "minhnhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicekeyadvantagesaplication/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicekeyadvantagesaplication",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Service More Info",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/servicemoreinfo",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicemoreinfo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "headline",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "subheadline",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicemoreinfo/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicemoreinfo",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp",
+									"disabled": true
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/servicemoreinfo/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"servicemoreinfo",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Media Type",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/mediatype",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"mediatype"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"name\": \"Technology\",\n        \"type\": \"Technology\",\n        \"note\": \"nhat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/mediatype/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"mediatype",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Media List",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/medialist",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"medialist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Nhat3\",\n    \"link\": \"MinhNhat3\",\n  \"mediaType\": {\n    \"id\": 2\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/medialist/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"medialist",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "About History",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/abouthistory",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"abouthistory"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"year\" : 2015,\n    \"month\": 2,\n    \"description\": \"nhat\",\n    \"lang\": \"vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/abouthistory/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"abouthistory",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "About LiviLife",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/aboutlivilife",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutlivilife"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "link",
+									"value": "Nhat",
+									"type": "text"
+								},
+								{
+									"key": "headline",
+									"value": "nhat1",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutlivilife/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutlivilife",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "headline",
+									"value": "nhat12",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutlivilife/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutlivilife",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "About Award Recognition",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/aboutawardrecognition",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutawardrecognition"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "name",
+									"value": "Truong Nguyen Minh Nhat",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat11231234214",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutawardrecognition/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutawardrecognition",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "name",
+									"value": "minhnhat",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutawardrecognition/4",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutawardrecognition",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "About Related News",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/aboutrelatednew",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutrelatednew"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "name",
+									"value": "nhatminh",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutrelatednew/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutrelatednew",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "name",
+									"value": "minhnhat1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/aboutrelatednew/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"aboutrelatednew",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contact",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/contact",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"contact"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add contact",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"lang\" : \"vn\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/contact/7",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"contact",
+								"7"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client Brand Type",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/clientbrandtype",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"clientbrandtype"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Technology\",\n        \"type\": \"Tech\",\n        \"note\": \"Nhat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/clientbrandtype/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"clientbrandtype",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Technology\",\n        \"type\": \"Tech\",\n        \"note\": \"MinhNhat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/clientbrandtype/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"clientbrandtype",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client Brand List",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/clientbrandlist",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"clientbrandlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \n    \"name\": \"Lv\",\n    \"imgae\": \"minhnhat\",\n    \"link\": \"minhnhat\",\n    \"note\": \"minhnhat\",\n    \"clientBrandType\": {\n        \"id\": 1\n    },\n    \"lang\": \"vn\"\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/clientbrandlist/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"clientbrandlist",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home Technology",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/hometechnology",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"hometechnology"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"techAward\": {\n        \"id\": 1\n    },\n    \"techListing\": {\n        \"id\": 1\n    },\n    \"techNews\": {\n        \"id\": 1\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Livi}}/hometechnology/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"hometechnology",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home List Service",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/homelistservice",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homelistservice"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home List Client",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/homelistclient",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homelistclient"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home List Media",
+			"item": [
+				{
+					"name": "Get All",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/homelistmedia",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homelistmedia"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "description",
+									"value": "MinhNhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/homelistmedia/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homelistmedia",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/tech.png.webp"
+								},
+								{
+									"key": "description",
+									"value": "nhat",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/homelistmedia/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homelistmedia",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "HomeAboutUs",
+			"item": [
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/homeaboutus",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homeaboutus"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "headline",
+									"value": "nhat132",
+									"type": "text"
+								},
+								{
+									"key": "subheadline",
+									"value": "1234",
+									"type": "text"
+								},
+								{
+									"key": "Lang",
+									"value": "kor",
+									"type": "text"
+								},
+								{
+									"key": "ButtonLink",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "Link",
+									"value": "1234",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/homeaboutus/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homeaboutus",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "headline",
+									"value": "321123",
+									"type": "text"
+								},
+								{
+									"key": "subheadline",
+									"value": "43",
+									"type": "text"
+								},
+								{
+									"key": "Lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/homeaboutus/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"homeaboutus",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SEO Setting",
+			"item": [
+				{
+					"name": "Get all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/ceosetting/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ceosetting",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Seo Setting",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "titleTag",
+									"value": "nhat1",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "minhnhat2",
+									"type": "text"
+								},
+								{
+									"key": "slug",
+									"value": "123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/ceosetting/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ceosetting",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Seo Setting",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Banner.png"
+								},
+								{
+									"key": "slug",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "kor",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/ceosetting/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ceosetting",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/ceosetting/2",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"ceosetting",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Document Banner",
+			"item": [
+				{
+					"name": "Get",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/documentbanner",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"documentbanner"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload file",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/Users/macos/Downloads/Banner.pdf"
+								},
+								{
+									"key": "sessionId",
+									"value": "2",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "nhat1234",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "English",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/documentbanner/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"documentbanner",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download file",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/documentbanner/download/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"documentbanner",
+								"download",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ServiceIntroduction",
+			"item": [
+				{
+					"name": "Get",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{Livi}}/serviceintroduction",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"serviceintroduction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "icon_display",
+									"type": "file",
+									"src": "/Users/macos/Downloads/location.png"
+								},
+								{
+									"key": "headline",
+									"value": "nhat",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "nhat123",
+									"type": "text"
+								},
+								{
+									"key": "lang",
+									"value": "Việt Nam",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/serviceintroduction/1",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"serviceintroduction",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "icon_display",
+									"type": "file",
+									"src": "/Users/macos/Downloads/gps.png"
+								},
+								{
+									"key": "lang",
+									"value": "vn",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Livi}}/serviceintroduction/3",
+							"host": [
+								"{{Livi}}"
+							],
+							"path": [
+								"serviceintroduction",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

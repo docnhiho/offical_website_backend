@@ -33,10 +33,10 @@ public class ServiceListingController {
 	}
 	
 	@PostMapping("/{sessionId}")
-	public ServiceListing addServiceListing(@RequestBody ServiceListing serviceListing, @PathVariable int id) {
+	public ServiceListing addServiceListing(@RequestBody ServiceListing serviceListing, @PathVariable int sessionId) {
 		//TODO: process POST request
 		
-		return serviceListingService.addServiceListing(serviceListing, id);
+		return serviceListingService.addServiceListing(serviceListing, sessionId);
 	}
 	
 	@PutMapping("/{id}")

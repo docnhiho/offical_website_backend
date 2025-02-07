@@ -1,5 +1,7 @@
 package com.example.livi.model;
 
+import java.sql.Date;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,13 +35,15 @@ public class ServiceListing {
 	private String createBy;
 	
 	@Column(name = "Create_Date")
-	private String createDate;
+	private Date createDate;
 	
 	@Column(name = "Lang")
 	private String lang;
 
+
+
 	public ServiceListing(int id, Section session, String name, String link, String description, String createBy,
-			String createDate, String lang) {
+			Date createDate, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -50,6 +54,17 @@ public class ServiceListing {
 		this.createDate = createDate;
 		this.lang = lang;
 	}
+
+	
+	public Date getCreateDate() {
+		return createDate;
+	}
+
+
+	public void setCreateDate(Date createDate) {
+		this.createDate = createDate;
+	}
+
 
 	public String getLang() {
 		return lang;
@@ -111,13 +126,7 @@ public class ServiceListing {
 		this.createBy = createBy;
 	}
 
-	public String getCreateDate() {
-		return createDate;
-	}
 
-	public void setCreateDate(String createDate) {
-		this.createDate = createDate;
-	}
 	
 	
 }
