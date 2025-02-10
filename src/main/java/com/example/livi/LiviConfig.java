@@ -13,7 +13,7 @@ public class LiviConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // Cho phép tất cả API
-                        .allowedOrigins("http://localhost:8000") // Thay bằng frontend của bạn
+                        .allowedOrigins("http://localhost:8000")
                         .allowedMethods("GET", "POST", "PUT", "DELETE")
                         .allowCredentials(true);
             }

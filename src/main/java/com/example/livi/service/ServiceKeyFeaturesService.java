@@ -58,6 +58,9 @@ public class ServiceKeyFeaturesService {
 			if (base64Image != null && !base64Image.equals(existingEntity.getThumbnail())) {
 				existingEntity.setThumbnail(base64Image);
 			}
+			if (serviceKeyFeatures.getDescription() != null) {
+				existingEntity.setDescription(serviceKeyFeatures.getDescription());
+			}
 			return serviceKeyFeaturesRepository.save(existingEntity);
 		} else {
 			throw new IllegalArgumentException("AboutAwardRecognition not found with ID " + id);

@@ -20,6 +20,11 @@ public class ServiceIntroduction {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
+	
+	@ManyToOne
+	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	private ServiceListing serviceListing;
+	
 	@Column(name = "Icon_Display")
 	private String icon;
 	
@@ -36,14 +41,24 @@ public class ServiceIntroduction {
 		super();
 	}
 
-	public ServiceIntroduction(int id, Section session, String icon, String headline, String description, String lang) {
+	public ServiceIntroduction(int id, Section session, ServiceListing serviceListing, String icon, String headline,
+			String description, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.serviceListing = serviceListing;
 		this.icon = icon;
 		this.headline = headline;
 		this.description = description;
 		this.lang = lang;
+	}
+
+	public ServiceListing getServiceListing() {
+		return serviceListing;
+	}
+
+	public void setServiceListing(ServiceListing serviceListing) {
+		this.serviceListing = serviceListing;
 	}
 
 	public String getLang() {

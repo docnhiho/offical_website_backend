@@ -55,9 +55,13 @@ public class ServiceIntrodictionService {
 			if (serviceIntroduction.getLang() != null) {
 				existingEntity.setLang(serviceIntroduction.getLang());
 			}
+//			if (serviceIntroduction.getServiceListing() != null) {
+//				existingEntity.setServiceListing(serviceIntroduction.getServiceListing());
+//			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getIcon())) {
 				existingEntity.setIcon(base64Image);
 			}
+			
 			return serviceIntrodictionRepository.save(existingEntity);
 		} else {
 			throw new IllegalArgumentException("AboutAwardRecognition not found with ID " + id);

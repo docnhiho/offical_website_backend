@@ -39,6 +39,7 @@ public class ServiceKeyFeaturesController {
 			@RequestParam("link") String link, 
 			@RequestParam("ButtonText") String buttonText, 
 			@RequestParam("lang") String lang, 
+			@RequestParam("description") String description, 
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = thumbnail.getBytes();
@@ -47,6 +48,7 @@ public class ServiceKeyFeaturesController {
 			serviceKeyFeature.setLink(link);
 			serviceKeyFeature.setButtonText(buttonText);
 			serviceKeyFeature.setLang(lang);
+			serviceKeyFeature.setDescription(description);
 			ServiceKeyFeatures savedEntity = serviceKeyFeatures.addServiceKeyFeatures(serviceKeyFeature, sessionId,
 					fileBytes);
 			return ResponseEntity.ok(savedEntity);
@@ -61,6 +63,7 @@ public class ServiceKeyFeaturesController {
 			@RequestParam(value = "link", required = false) String link, 
 			@RequestParam(value = "ButtonText", required = false) String buttonText, 
 			@RequestParam(value = "lang", required = false) String lang, 
+			@RequestParam(value = "description", required = false) String description, 
 
 			@PathVariable int id) throws IOException {
 		try {
@@ -73,6 +76,8 @@ public class ServiceKeyFeaturesController {
 			serviceKeyFeature.setButtonText(buttonText);
 			serviceKeyFeature.setLink(link);
 			serviceKeyFeature.setLang(lang);
+			serviceKeyFeature.setDescription(description);
+
 			ServiceKeyFeatures updatedEntity = serviceKeyFeatures.updateServiceKeyFeatures(id, serviceKeyFeature, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

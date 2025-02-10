@@ -26,6 +26,9 @@ public class ServiceKeyFeatures {
 	@Column(name = "Name")
 	private String name;
 	
+	@Column(name = "Description")
+	private String Description;
+	
 	@Column(name = "Link")
 	private String link;
 	
@@ -35,17 +38,30 @@ public class ServiceKeyFeatures {
 	@Column(name = "Lang")
 	private String lang;
 
-	public ServiceKeyFeatures(int id, Section session, String thumbnail, String name, String link, String buttonText,
-			String lang) {
+
+	public ServiceKeyFeatures(int id, Section session, String thumbnail, String name, String description, String link,
+			String buttonText, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
 		this.thumbnail = thumbnail;
 		this.name = name;
+		Description = description;
 		this.link = link;
 		this.buttonText = buttonText;
 		this.lang = lang;
 	}
+	
+
+	public String getDescription() {
+		return Description;
+	}
+
+
+	public void setDescription(String description) {
+		Description = description;
+	}
+
 
 	public String getLang() {
 		return lang;

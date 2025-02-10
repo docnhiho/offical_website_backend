@@ -22,6 +22,10 @@ public class ServiceListing {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
+	@ManyToOne
+	@JoinColumn(name = "Category_ID", nullable = false)
+	private ServiceCategory serviceCategory;
+	
 	@Column(name = "Service_Name")
 	private String name;
 	
@@ -40,13 +44,12 @@ public class ServiceListing {
 	@Column(name = "Lang")
 	private String lang;
 
-
-
-	public ServiceListing(int id, Section session, String name, String link, String description, String createBy,
-			Date createDate, String lang) {
+	public ServiceListing(int id, Section session, ServiceCategory serviceCategory, String name, String link,
+			String description, String createBy, Date createDate, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.serviceCategory = serviceCategory;
 		this.name = name;
 		this.link = link;
 		this.description = description;
@@ -55,16 +58,21 @@ public class ServiceListing {
 		this.lang = lang;
 	}
 
-	
+	public ServiceCategory getServiceCategory() {
+		return serviceCategory;
+	}
+
+	public void setServiceCategory(ServiceCategory serviceCategory) {
+		this.serviceCategory = serviceCategory;
+	}
+
 	public Date getCreateDate() {
 		return createDate;
 	}
 
-
 	public void setCreateDate(Date createDate) {
 		this.createDate = createDate;
 	}
-
 
 	public String getLang() {
 		return lang;

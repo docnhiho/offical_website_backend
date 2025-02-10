@@ -53,9 +53,13 @@ public class ServiceListingService {
 		if(serviceListing.getName() != null) {
 			serviceListing2.setCreateDate(serviceListing.getCreateDate());
 		}
+		if(serviceListing.getServiceCategory() != null) {
+			serviceListing2.setServiceCategory(serviceListing.getServiceCategory());
+		}
 		if(serviceListing.getLang() != null) {
 			serviceListing2.setLang(serviceListing.getLang());
 		}
+		
 		return serviceListingRepository.save(serviceListing2);
 	}
 	
