@@ -5,6 +5,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 
 @Entity
 @Table(name = "Section")
@@ -24,18 +26,10 @@ public class Section {
 	@JoinColumn(name = "Page_ID", nullable = false)
 	private Page page;
 	
-//	@OneToMany(mappedBy = "section")
-//	@JsonIgnore
-//	public List<HeroBanner> heroBanners;
-//	
-//	@OneToMany(mappedBy = "section")
-//	@JsonIgnore
-//	public List<Introduction> introduction;
-//	
-//	@OneToMany(mappedBy = "section")
-//	@JsonIgnore
-//	public List<CTABanner> ctaBanner;
-//	
+//	@ManyToOne
+//	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+//	private ServiceListing serviceListing;
+
 	@Column(name = "Name")
 	private String name;
 
@@ -60,17 +54,33 @@ public class Section {
 	@Column(name = "Lang")
 	private String lang;
 	
+	
+	
+	
+//	@OneToMany(mappedBy = "section")
+//	@JsonIgnore
+//	public List<HeroBanner> heroBanners;
+//	
+//	@OneToMany(mappedBy = "section")
+//	@JsonIgnore
+//	public List<Introduction> introduction;
+//	
+//	@OneToMany(mappedBy = "section")
+//	@JsonIgnore
+//	public List<CTABanner> ctaBanner;
+//	
+	
 	public Section() {
 		super();
 	}
 
 
-
-	public Section(int id, Page page,  String name, String headLine, String subHeadline, String description,
-			String coverBanner, String buttonText, String link, String lang) {
+	public Section(int id, Page page, String name, String headLine, String subHeadline,
+			String description, String coverBanner, String buttonText, String link, String lang) {
 		super();
 		this.id = id;
 		this.page = page;
+		this.name = name;
 		this.headLine = headLine;
 		this.subHeadline = subHeadline;
 		this.description = description;
@@ -80,6 +90,14 @@ public class Section {
 		this.lang = lang;
 	}
 
+//	public ServiceListing getServiceListing() {
+//		return serviceListing;
+//	}
+//
+//
+//	public void setServiceListing(ServiceListing serviceListing) {
+//		this.serviceListing = serviceListing;
+//	}
 
 
 	public int getId() {

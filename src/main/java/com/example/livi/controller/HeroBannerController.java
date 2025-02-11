@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.HeroBanner;
 import com.example.livi.model.Section;
+import com.example.livi.model.ServiceListing;
 import com.example.livi.service.HeroBannerService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -35,18 +36,20 @@ public class HeroBannerController {
 		return heroBannerService.getAllBanner();
 	}
 	
-	@GetMapping("{id}")
-	public HeroBanner getSessionById(@PathVariable int id) {
+	@GetMapping("/{id}")
+	public HeroBanner getBannerById(@PathVariable int id) {
 		return heroBannerService.getBannerById(id);
 	}
 	
-	@PostMapping("{sessionId}")
+	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@RequestParam("image") MultipartFile image,
 			@RequestParam("headline") String headline, 
 			@RequestParam("subheadline") String subheadline,
 			@RequestParam("buttonText") String buttonText,
 			@RequestParam("Link") String link,
 			@RequestParam("Lang") String lang,
+			@RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID,					
+
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
@@ -56,7 +59,7 @@ public class HeroBannerController {
 			heroBanner.setButtonText(buttonText);
 			heroBanner.setLink(link);
 			heroBanner.setLang(lang);
-
+			heroBanner.setServiceListing(ServiceListing_ID);
 			HeroBanner savedEntity = heroBannerService.addSBanner(heroBanner, sessionId,
 					fileBytes);
 
@@ -72,6 +75,7 @@ public class HeroBannerController {
 			@RequestParam(value = "buttonText", required = false) String buttonText,
 			@RequestParam(value = "Link", required = false) String link,
 			@RequestParam(value = "Lang", required = false) String lang,
+			@RequestParam(value = "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -84,7 +88,7 @@ public class HeroBannerController {
 			heroBanner.setLink(link);
 			heroBanner.setButtonText(buttonText);
 			heroBanner.setLang(lang);
-
+			heroBanner.setServiceListing(ServiceListing_ID);
 			HeroBanner updatedEntity = heroBannerService.updateBanner(id, heroBanner, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

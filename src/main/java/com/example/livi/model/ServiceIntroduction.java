@@ -20,7 +20,6 @@ public class ServiceIntroduction {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
-	
 	@ManyToOne
 	@JoinColumn(name = "ServiceListing_ID", nullable = false)
 	private ServiceListing serviceListing;

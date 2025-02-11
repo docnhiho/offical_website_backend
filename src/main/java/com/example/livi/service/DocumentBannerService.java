@@ -38,19 +38,13 @@ public class DocumentBannerService {
 	}
 	
     public DocumentBanner uploadFile(MultipartFile file, int sessionId, String language) throws IOException {
-        // Kiểm tra sessionId có tồn tại trong cơ sở dữ liệu không
         Section session = sessionRepository.findById(sessionId)
                 .orElseThrow(() -> new RuntimeException("Session không tồn tại với id: " + sessionId));
-
-        // Tạo tên file duy nhất
         String fileName = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
-        
-        // Đường dẫn lưu file
         Path filePath = Paths.get(uploadDir, fileName);
-        Files.createDirectories(filePath.getParent()); // Tạo thư mục nếu chưa tồn tại
+        Files.createDirectories(filePath.getParent());
         Files.write(filePath, file.getBytes());
 
-        // Lưu thông tin file vào cơ sở dữ liệu
         DocumentBanner banner = new DocumentBanner();
         banner.setSession(session);
         banner.setLanguage(language);
@@ -61,13 +55,11 @@ public class DocumentBannerService {
     }
     
     public byte[] downloadFile(int id) throws IOException {
-        // Lấy đối tượng DocumentBanner từ DB
         DocumentBanner banner = documentBannerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("File không tồn tại với id: " + id));
-
-        // Đọc file từ đường dẫn
         Path filePath = Paths.get(banner.getPath());
         return Files.readAllBytes(filePath);
     }
 
+    
 }

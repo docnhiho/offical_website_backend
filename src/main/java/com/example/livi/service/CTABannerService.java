@@ -50,6 +50,10 @@ public class CTABannerService {
 			if (ctaBanner.getLang() != null) {
 				existingEntity.setLang(ctaBanner.getLang());
 			}
+
+			if (ctaBanner.getServiceListing() != null) {
+				existingEntity.setServiceListing(ctaBanner.getServiceListing());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getCoverImage())) {
 				existingEntity.setCoverImage(base64Image);
 			}

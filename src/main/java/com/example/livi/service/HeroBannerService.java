@@ -32,7 +32,7 @@ public class HeroBannerService {
 	}
 
 	public HeroBanner getBannerById(int id) {
-		return heroBannerRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
+		return heroBannerRepository.findById(id).orElseThrow(() -> new RuntimeException("BANNER not found"));
 	}
 
 	public HeroBanner addSBanner(HeroBanner heroBanner, int sessionId, byte[] fileBytes) {
@@ -66,6 +66,9 @@ public class HeroBannerService {
 			}
 			if (banner.getLang() != null) {
 				existingEntity.setLang(banner.getLang());
+			}
+			if (banner.getServiceListing() != null) {
+				existingEntity.setServiceListing(banner.getServiceListing());
 			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);

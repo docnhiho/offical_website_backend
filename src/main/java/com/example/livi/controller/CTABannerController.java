@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.example.livi.model.CTABanner;
+import com.example.livi.model.ServiceListing;
 import com.example.livi.service.CTABannerService;
 
 import org.springframework.web.bind.annotation.PutMapping;
@@ -37,12 +38,14 @@ public class CTABannerController {
 
 	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@RequestParam("coverImage") MultipartFile coverImage, 
-			@RequestParam("lang") String lang,					
+			@RequestParam("lang") String lang,	
+			@RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID,					
 			@PathVariable int sessionId)
 			throws IOException {
 		try {
 			byte[] fileBytes = coverImage.getBytes();
 			CTABanner ctaBanner = new CTABanner();
+			ctaBanner.setServiceListing(ServiceListing_ID);
 			CTABanner savedEntity = ctaBannerService.addBanner(ctaBanner, sessionId, fileBytes);
 
 			return ResponseEntity.ok(savedEntity);
@@ -54,6 +57,7 @@ public class CTABannerController {
 	@PutMapping("/{id}")
 	public ResponseEntity<?> update(@RequestParam(value = "coverImage", required = false) MultipartFile coverImage,
 			@RequestParam(value = "lang", required = false) String lang,
+			@RequestParam(value = "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -62,6 +66,7 @@ public class CTABannerController {
 			}
 			CTABanner ctaBanner = new CTABanner();
 			ctaBanner.setLang(lang);
+			ctaBanner.setServiceListing(ServiceListing_ID);
 			CTABanner updatedEntity = ctaBannerService.updateBanner(id, ctaBanner, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

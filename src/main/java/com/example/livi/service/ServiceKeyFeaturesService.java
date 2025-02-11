@@ -61,6 +61,9 @@ public class ServiceKeyFeaturesService {
 			if (serviceKeyFeatures.getDescription() != null) {
 				existingEntity.setDescription(serviceKeyFeatures.getDescription());
 			}
+			if (serviceKeyFeatures.getServiceListing() != null) {
+				existingEntity.setServiceListing(serviceKeyFeatures.getServiceListing());
+			}
 			return serviceKeyFeaturesRepository.save(existingEntity);
 		} else {
 			throw new IllegalArgumentException("AboutAwardRecognition not found with ID " + id);

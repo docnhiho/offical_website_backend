@@ -20,6 +20,10 @@ public class ServiceKeyFeatures {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
+	@ManyToOne
+	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	private ServiceListing serviceListing;
+	
 	@Column(name = "Thumbnail")
 	private String thumbnail;
 	
@@ -38,12 +42,13 @@ public class ServiceKeyFeatures {
 	@Column(name = "Lang")
 	private String lang;
 
-
-	public ServiceKeyFeatures(int id, Section session, String thumbnail, String name, String description, String link,
-			String buttonText, String lang) {
+	
+	public ServiceKeyFeatures(int id, Section session, ServiceListing serviceListing, String thumbnail, String name,
+			String description, String link, String buttonText, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.serviceListing = serviceListing;
 		this.thumbnail = thumbnail;
 		this.name = name;
 		Description = description;
@@ -51,7 +56,14 @@ public class ServiceKeyFeatures {
 		this.buttonText = buttonText;
 		this.lang = lang;
 	}
-	
+
+	public ServiceListing getServiceListing() {
+		return serviceListing;
+	}
+
+	public void setServiceListing(ServiceListing serviceListing) {
+		this.serviceListing = serviceListing;
+	}
 
 	public String getDescription() {
 		return Description;

@@ -19,7 +19,9 @@ public class CTABanner {
 	@ManyToOne
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
-	
+	@ManyToOne
+	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	private ServiceListing serviceListing;
 	@Column(name = "Cover_Image")
 	private String coverImage;
 
@@ -29,13 +31,30 @@ public class CTABanner {
 		super();
 	}
 
-	public CTABanner(int id, Section session, String coverImage, String lang) {
+
+
+	public CTABanner(int id, Section session, ServiceListing serviceListing, String coverImage, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.serviceListing = serviceListing;
 		this.coverImage = coverImage;
 		this.lang = lang;
 	}
+
+
+
+	public ServiceListing getServiceListing() {
+		return serviceListing;
+	}
+
+
+
+	public void setServiceListing(ServiceListing serviceListing) {
+		this.serviceListing = serviceListing;
+	}
+
+
 
 	public String getLang() {
 		return lang;

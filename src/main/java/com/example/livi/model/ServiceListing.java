@@ -18,10 +18,10 @@ public class ServiceListing {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	
-	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
-	private Section session;
-	
+//	@ManyToOne
+//	@JoinColumn(name = "Section_ID", nullable = false)
+//	private Section session;
+//	
 	@ManyToOne
 	@JoinColumn(name = "Category_ID", nullable = false)
 	private ServiceCategory serviceCategory;
@@ -43,12 +43,18 @@ public class ServiceListing {
 	
 	@Column(name = "Lang")
 	private String lang;
+	
+	@Column(name = "Thumbnail")
+	private String thumbnail;
+	
+	@Column(name = "Menu")
+	private String menu;
 
-	public ServiceListing(int id, Section session, ServiceCategory serviceCategory, String name, String link,
-			String description, String createBy, Date createDate, String lang) {
+	public ServiceListing(int id, ServiceCategory serviceCategory, String name, String link,
+			String description, String createBy, Date createDate, String lang, String thumbnail, String menu) {
 		super();
 		this.id = id;
-		this.session = session;
+//		this.session = session;
 		this.serviceCategory = serviceCategory;
 		this.name = name;
 		this.link = link;
@@ -56,6 +62,24 @@ public class ServiceListing {
 		this.createBy = createBy;
 		this.createDate = createDate;
 		this.lang = lang;
+		this.thumbnail = thumbnail;
+		this.menu = menu;
+	}
+
+	public String getThumbnail() {
+		return thumbnail;
+	}
+
+	public void setThumbnail(String thumbnail) {
+		this.thumbnail = thumbnail;
+	}
+
+	public String getMenu() {
+		return menu;
+	}
+
+	public void setMenu(String menu) {
+		this.menu = menu;
 	}
 
 	public ServiceCategory getServiceCategory() {
@@ -93,14 +117,14 @@ public class ServiceListing {
 	public void setId(int id) {
 		this.id = id;
 	}
-
-	public Section getSession() {
-		return session;
-	}
-
-	public void setSession(Section session) {
-		this.session = session;
-	}
+//
+//	public Section getSession() {
+//		return session;
+//	}
+//
+//	public void setSession(Section session) {
+//		this.session = session;
+//	}
 
 	public String getName() {
 		return name;

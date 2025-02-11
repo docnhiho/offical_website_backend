@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.livi.model.ServiceIntroduction;
+import com.example.livi.model.ServiceListing;
 import com.example.livi.service.ServiceIntrodictionService;
 
 @RestController
@@ -43,6 +44,8 @@ public class ServiceIntrodictionController {
 			@RequestParam("headline") String headline,
 			@RequestParam("description") String description,
 			@RequestParam("lang") String lang,
+			@RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID,					
+
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = icon.getBytes();
@@ -50,6 +53,7 @@ public class ServiceIntrodictionController {
 			serviceIntroduction.setHeadline(headline);
 			serviceIntroduction.setDescription(description);
 			serviceIntroduction.setLang(lang);
+			serviceIntroduction.setServiceListing(ServiceListing_ID);
 			ServiceIntroduction savedEntity = serviceIntrodictionService.addServiceIntroduction(serviceIntroduction, sessionId,
 					fileBytes);
 			return ResponseEntity.ok(savedEntity);

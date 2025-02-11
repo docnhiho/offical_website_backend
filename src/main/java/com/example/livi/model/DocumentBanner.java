@@ -19,7 +19,9 @@ public class DocumentBanner {
 	@ManyToOne
 	@JoinColumn(name = "Session_ID", nullable = false)
 	private Section session;
-	
+	@ManyToOne
+	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	private ServiceListing serviceListing;
 	@Column(name = "Attachement")
 	private String attachement;
 	
@@ -36,18 +38,25 @@ public class DocumentBanner {
 		super();
 	}
 
-
-
-	public DocumentBanner(int id, Section session, String attachement, String path, String language) {
+	public DocumentBanner(int id, Section session, ServiceListing serviceListing, String attachement, String path,
+			String language) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.serviceListing = serviceListing;
 		this.attachement = attachement;
 		this.path = path;
 		this.language = language;
 	}
 
 
+	public ServiceListing getServiceListing() {
+		return serviceListing;
+	}
+
+	public void setServiceListing(ServiceListing serviceListing) {
+		this.serviceListing = serviceListing;
+	}
 
 	public int getId() {
 		return id;
