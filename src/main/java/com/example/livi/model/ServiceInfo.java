@@ -16,7 +16,6 @@ public class ServiceInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	@ManyToOne
-	
 	@JoinColumn(name = "ServiceListing_ID", nullable = false)
 	private ServiceListing serviceListing;
 	

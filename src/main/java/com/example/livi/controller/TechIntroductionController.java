@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.example.livi.model.TechIntroduction;
+import com.example.livi.model.TechListing;
 import com.example.livi.service.TechIntroductionService;
 
 @RestController
@@ -42,6 +43,7 @@ public class TechIntroductionController {
 			@RequestParam("headline") String headline, 
 			@RequestParam("description") String description,
 			@RequestParam("lang") String lang,
+			@RequestParam("technology_id") TechListing technology_id,
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = iconDisplay.getBytes();
@@ -49,6 +51,7 @@ public class TechIntroductionController {
 			techIntroduction.setHeadline(headline);
 			techIntroduction.setDescription(description);
 			techIntroduction.setLang(lang);
+			techIntroduction.setTechListing(technology_id);
 			TechIntroduction savedEntity = techIntroductionService.addTechIntroduction(techIntroduction, sessionId,
 					fileBytes);
 			return ResponseEntity.ok(savedEntity);
@@ -62,6 +65,8 @@ public class TechIntroductionController {
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "lang", required = false) String lang,
+			@RequestParam(value = "technology_id", required = false) TechListing technology_id,
+
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -72,6 +77,7 @@ public class TechIntroductionController {
 			techIntroduction.setDescription(description);
 			techIntroduction.setHeadline(headline);
 			techIntroduction.setLang(lang);
+			techIntroduction.setTechListing(technology_id);
 			TechIntroduction updatedEntity = techIntroductionService.updateTechIntroduction(id, techIntroduction, fileBytes);
 			return ResponseEntity.ok(updatedEntity);
 		} catch (IllegalArgumentException e) {

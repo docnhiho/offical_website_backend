@@ -20,8 +20,11 @@ public class HeroBanner {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	@ManyToOne
-	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	@JoinColumn(name = "ServiceListing_ID", nullable = true)
 	private ServiceListing serviceListing;
+	@ManyToOne
+	@JoinColumn(name = "Technology_ID", nullable = true)
+	private TechListing techListing;
 	@Column(name = "Image")
 	private String image;
 	
@@ -38,22 +41,28 @@ public class HeroBanner {
 	private String link;
 	@Column(name = "Lang")
 	private String lang;
-	
 
-
-
-	public HeroBanner(int id, Section session, ServiceListing serviceListing, String image, String headLine,
-			String subHeadline, String buttonText, String link, String lang) {
+	public HeroBanner(int id, Section session, ServiceListing serviceListing, TechListing techListing, String image,
+			String headLine, String subHeadline, String buttonText, String link, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
 		this.serviceListing = serviceListing;
+		this.techListing = techListing;
 		this.image = image;
 		this.headLine = headLine;
 		this.subHeadline = subHeadline;
 		this.buttonText = buttonText;
 		this.link = link;
 		this.lang = lang;
+	}
+
+	public TechListing getTechListing() {
+		return techListing;
+	}
+
+	public void setTechListing(TechListing techListing) {
+		this.techListing = techListing;
 	}
 
 	public ServiceListing getServiceListing() {

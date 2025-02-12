@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.TechKeyCapability;
+import com.example.livi.model.TechListing;
 import com.example.livi.service.TechKeyCapabilityService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -45,6 +46,7 @@ public class TechKeyCapabilityController {
 			@RequestParam("Button_Text") String buttonText,
 			@RequestParam("link") String link,
 			@RequestParam("lang") String lang,
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = thumbnail.getBytes();
@@ -54,6 +56,7 @@ public class TechKeyCapabilityController {
 			techKeyCapability.setLink(link);
 			techKeyCapability.setButtonText(buttonText);
 			techKeyCapability.setLang(lang);
+			techKeyCapability.setTechListing(Technology_ID);
 			TechKeyCapability savedEntity = techKeyCapabilityService.addTechKeyCapability(techKeyCapability, sessionId,
 					fileBytes);
 			return ResponseEntity.ok(savedEntity);
@@ -69,7 +72,7 @@ public class TechKeyCapabilityController {
 			@RequestParam(value = "link", required = false) String link, 
 			@RequestParam(value = "lang", required = false) String lang, 
 			@RequestParam(value = "Button_Text", required = false) String buttonText, 
-
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -82,6 +85,8 @@ public class TechKeyCapabilityController {
 			techKeyCapability.setLink(link);
 			techKeyCapability.setButtonText(buttonText);
 			techKeyCapability.setLang(lang);
+			techKeyCapability.setTechListing(Technology_ID);
+
 			TechKeyCapability updatedEntity = techKeyCapabilityService.updateTechKeyCapability(id, techKeyCapability, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

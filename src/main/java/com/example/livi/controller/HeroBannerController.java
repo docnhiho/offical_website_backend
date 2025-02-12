@@ -14,10 +14,12 @@ import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.HeroBanner;
 import com.example.livi.model.Section;
 import com.example.livi.model.ServiceListing;
+import com.example.livi.model.TechListing;
 import com.example.livi.service.HeroBannerService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -48,8 +50,8 @@ public class HeroBannerController {
 			@RequestParam("buttonText") String buttonText,
 			@RequestParam("Link") String link,
 			@RequestParam("Lang") String lang,
-			@RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID,					
-
+			@RequestParam(value =  "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,					
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
@@ -60,6 +62,7 @@ public class HeroBannerController {
 			heroBanner.setLink(link);
 			heroBanner.setLang(lang);
 			heroBanner.setServiceListing(ServiceListing_ID);
+			heroBanner.setTechListing(Technology_ID);
 			HeroBanner savedEntity = heroBannerService.addSBanner(heroBanner, sessionId,
 					fileBytes);
 
@@ -68,6 +71,8 @@ public class HeroBannerController {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}
 	}
+
+	
 	@PutMapping("/{id}")
 	public ResponseEntity<?> update(@RequestParam(value = "image", required = false) MultipartFile image,
 			@RequestParam(value = "headline", required = false) String headline,
@@ -76,6 +81,7 @@ public class HeroBannerController {
 			@RequestParam(value = "Link", required = false) String link,
 			@RequestParam(value = "Lang", required = false) String lang,
 			@RequestParam(value = "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -89,6 +95,8 @@ public class HeroBannerController {
 			heroBanner.setButtonText(buttonText);
 			heroBanner.setLang(lang);
 			heroBanner.setServiceListing(ServiceListing_ID);
+			heroBanner.setTechListing(Technology_ID);
+
 			HeroBanner updatedEntity = heroBannerService.updateBanner(id, heroBanner, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

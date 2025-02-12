@@ -70,6 +70,9 @@ public class HeroBannerService {
 			if (banner.getServiceListing() != null) {
 				existingEntity.setServiceListing(banner.getServiceListing());
 			}
+			if (banner.getTechListing() != null) {
+				existingEntity.setTechListing(banner.getTechListing());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);
 			}

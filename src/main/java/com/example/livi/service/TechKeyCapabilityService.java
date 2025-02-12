@@ -61,6 +61,9 @@ public class TechKeyCapabilityService {
 			if (techKeyCapability.getLang() != null) {
 				existingEntity.setLang(techKeyCapability.getLang());
 			}
+			if (techKeyCapability.getTechListing() != null) {
+				existingEntity.setTechListing(techKeyCapability.getTechListing());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getThumbnail())) {
 				existingEntity.setThumbnail(base64Image);
 			}

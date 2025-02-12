@@ -53,6 +53,9 @@ public class TechIntroductionService {
 			if (techIntroduction.getLang() != null) {
 				existingEntity.setLang(techIntroduction.getLang());
 			}
+			if (techIntroduction.getTechListing() != null) {
+				existingEntity.setTechListing(techIntroduction.getTechListing());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getIcon())) {
 				existingEntity.setIcon(base64Image);
 			}

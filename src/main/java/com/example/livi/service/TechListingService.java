@@ -60,6 +60,9 @@ public class TechListingService {
 		if(techListing.getLang() != null) {
 			techListing2.setLang(techListing.getLang());
 		}
+		if(techListing.getTechnologyCategory() != null) {
+			techListing2.setTechnologyCategory(techListing.getTechnologyCategory());
+		}
 		return techListingRepository.save(techListing2);
 	}
 	

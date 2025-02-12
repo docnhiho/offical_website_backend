@@ -21,6 +21,10 @@ public class TechListing {
 	@ManyToOne
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
+
+	@ManyToOne
+	@JoinColumn(name = "TechnologyCategory_ID", nullable = false)
+	private TechnologyCategory technologyCategory;
 	
 	@Column(name = "Technology_Name")
 	private String technologyName;
@@ -44,17 +48,26 @@ public class TechListing {
 		super();
 	}
 
-	public TechListing(int id, Section session, String technologyName, String link, String metaDescription,
-			String createdBy, Date createdDate, String lang) {
+	public TechListing(int id, Section session, TechnologyCategory technologyCategory, String technologyName,
+			String link, String metaDescription, String createdBy, Date createdDate, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.technologyCategory = technologyCategory;
 		this.technologyName = technologyName;
 		this.link = link;
 		this.metaDescription = metaDescription;
 		this.createdBy = createdBy;
 		this.createdDate = createdDate;
 		this.lang = lang;
+	}
+
+	public TechnologyCategory getTechnologyCategory() {
+		return technologyCategory;
+	}
+
+	public void setTechnologyCategory(TechnologyCategory technologyCategory) {
+		this.technologyCategory = technologyCategory;
 	}
 
 	public String getLang() {

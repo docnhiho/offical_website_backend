@@ -19,6 +19,9 @@ public class TechKeyCapability {
 	@ManyToOne
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
+	@ManyToOne
+	@JoinColumn(name = "Technology_ID", nullable = true)
+	private TechListing techListing;
 	
 	@Column(name = "Headline")
 	private String headline;
@@ -41,18 +44,27 @@ public class TechKeyCapability {
 	public TechKeyCapability() {
 		super();
 	}
-
-	public TechKeyCapability(int id, Section session, String headline, String description, String thumbnail,
-			String buttonText, String link, String lang) {
+	
+	public TechKeyCapability(int id, Section session, TechListing techListing, String headline, String description,
+			String thumbnail, String buttonText, String link, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.techListing = techListing;
 		this.headline = headline;
 		this.description = description;
 		this.thumbnail = thumbnail;
 		this.buttonText = buttonText;
 		this.link = link;
 		this.lang = lang;
+	}
+
+	public TechListing getTechListing() {
+		return techListing;
+	}
+
+	public void setTechListing(TechListing techListing) {
+		this.techListing = techListing;
 	}
 
 	public String getLang() {

@@ -20,6 +20,12 @@ public class TechIntroduction {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
+	@ManyToOne
+	@JoinColumn(name = "Technology_ID", nullable = false)
+	private TechListing techListing;
+	
+
+	
 	@Column(name = "Icon_Display")
 	private String icon;
 	
@@ -29,18 +35,27 @@ public class TechIntroduction {
 	@Column(name = "Description")
 	private String description;
 
-	
 	@Column(name = "Lang")
 	private String lang;
 
-	public TechIntroduction(int id, Section session, String icon, String headline, String description, String lang) {
+	public TechIntroduction(int id, Section session, TechListing techListing, String icon,
+			String headline, String description, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.techListing = techListing;
 		this.icon = icon;
 		this.headline = headline;
 		this.description = description;
 		this.lang = lang;
+	}
+
+	public TechListing getTechListing() {
+		return techListing;
+	}
+
+	public void setTechListing(TechListing techListing) {
+		this.techListing = techListing;
 	}
 
 
