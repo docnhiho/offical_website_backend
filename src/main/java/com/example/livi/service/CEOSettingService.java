@@ -56,6 +56,12 @@ public class CEOSettingService {
 			if (ceoSetting.getLang() != null) {
 				existingEntity.setLang(ceoSetting.getLang());
 			}
+			if (ceoSetting.getServiceListing() != null) {
+				existingEntity.setServiceListing(ceoSetting.getServiceListing());
+			}
+			if (ceoSetting.getTechListing() != null) {
+				existingEntity.setTechListing(ceoSetting.getTechListing());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);
 			}

@@ -21,6 +21,14 @@ public class CEOSetting {
 	@JoinColumn(name = "Section_ID", nullable = false)
 	private Section session;
 	
+	@ManyToOne
+	@JoinColumn(name = "Technology_ID", nullable = true)
+	private TechListing techListing;
+	
+	@ManyToOne
+	@JoinColumn(name = "ServiceListing_ID", nullable = true)
+	private ServiceListing serviceListing;
+	
 	@Column(name = "Image")
 	private String image;
 	
@@ -40,16 +48,34 @@ public class CEOSetting {
 		super();
 	}
 
-	public CEOSetting(int id, Section session, String image, String titleTag, String description, String slug,
-			String lang) {
+	public CEOSetting(int id, Section session, TechListing techListing, ServiceListing serviceListing, String image,
+			String titleTag, String description, String slug, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.techListing = techListing;
+		this.serviceListing = serviceListing;
 		this.image = image;
 		this.titleTag = titleTag;
 		this.description = description;
 		this.slug = slug;
 		this.lang = lang;
+	}
+
+	public TechListing getTechListing() {
+		return techListing;
+	}
+
+	public void setTechListing(TechListing techListing) {
+		this.techListing = techListing;
+	}
+
+	public ServiceListing getServiceListing() {
+		return serviceListing;
+	}
+
+	public void setServiceListing(ServiceListing serviceListing) {
+		this.serviceListing = serviceListing;
 	}
 
 	public String getLang() {

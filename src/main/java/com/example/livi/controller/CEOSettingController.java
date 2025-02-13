@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import com.example.livi.model.CEOSetting;
+import com.example.livi.model.ServiceListing;
+import com.example.livi.model.TechListing;
 import com.example.livi.service.CEOSettingService;
 
 @RestController
@@ -48,6 +50,8 @@ public class CEOSettingController {
 			@RequestParam("description") String description,
 			@RequestParam("slug") String slug,
 			@RequestParam("lang") String lang,
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,
+			@RequestParam(value =  "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
 			@PathVariable int sessionId ) throws IOException {
 				
 		try {
@@ -57,6 +61,8 @@ public class CEOSettingController {
 			ceoSetting.setDescription(description);
 			ceoSetting.setSlug(slug);
 			ceoSetting.setLang(lang);
+			ceoSetting.setTechListing(Technology_ID);
+			ceoSetting.setServiceListing(ServiceListing_ID);
 			CEOSetting savedEntity = ceoSettingService.addCeoSetting(ceoSetting, sessionId,
 					fileBytes);
 			return ResponseEntity.ok(savedEntity);
@@ -73,7 +79,10 @@ public class CEOSettingController {
 	        @RequestParam(value = "titleTag", required = false) String titleTag,
 	        @RequestParam(value = "description", required = false) String description,
 	        @RequestParam(value = "slug", required = false) String slug,
-	        @RequestParam(value = "lang", required = false) String lang) throws IOException {
+	        @RequestParam(value = "lang", required = false) String lang,
+	        @RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,
+			@RequestParam(value =  "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID
+	        ) throws IOException {
 	    
 	    try {
 			byte[] fileBytes = null;
@@ -85,6 +94,8 @@ public class CEOSettingController {
 			ceoSetting.setDescription(description);
 			ceoSetting.setSlug(slug);
 			ceoSetting.setLang(lang);
+			ceoSetting.setTechListing(Technology_ID);
+			ceoSetting.setServiceListing(ServiceListing_ID);
 			CEOSetting updatedEntity = ceoSettingService.updateBanner(id, ceoSetting, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);
