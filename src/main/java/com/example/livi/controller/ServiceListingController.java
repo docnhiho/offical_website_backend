@@ -55,7 +55,7 @@ public class ServiceListingController {
 	
 	@PostMapping("")
 	public ResponseEntity<?> add(@RequestParam(value = "thumbnail", required = false) MultipartFile thumbnail, 
-			@RequestParam("lang") String lang,	
+			@RequestParam(value  =  "lang", required = false) String lang,	
 			@RequestParam("name") String name,	
 			@RequestParam("link") String link,	
 			@RequestParam("description") String description,	

@@ -80,7 +80,7 @@ public class ServiceListingService {
 		if (optional.isPresent()) {
 			ServiceListing existingEntity = optional.get();
 			if (serviceListing.getName() != null) {
-				existingEntity.setCreateBy(serviceListing.getName());
+				existingEntity.setName(serviceListing.getName());
 			}
 			if (serviceListing.getLink() != null) {
 				existingEntity.setLink(serviceListing.getLink());
@@ -99,6 +99,9 @@ public class ServiceListingService {
 			}
 			if (serviceListing.getServiceCategory() != null) {
 				existingEntity.setServiceCategory(serviceListing.getServiceCategory());
+			}
+			if (serviceListing.getLang() != null) {
+				existingEntity.setLang(serviceListing.getLang());
 			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getThumbnail())) {
 				existingEntity.setThumbnail(base64Image);

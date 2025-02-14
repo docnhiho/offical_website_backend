@@ -17,10 +17,10 @@ public class TechListing {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
-	
-	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
-	private Section session;
+//	
+//	@ManyToOne
+//	@JoinColumn(name = "Section_ID", nullable = false)
+//	private Section session;
 
 	@ManyToOne
 	@JoinColumn(name = "TechnologyCategory_ID", nullable = false)
@@ -44,15 +44,21 @@ public class TechListing {
 	@Column(name = "Lang")
 	private String lang;
 	
+	@Column(name = "Thumbnail")
+	private String thumbnail;
+	
+	@Column(name = "Menu")
+	private String menu;
+	
 	public TechListing() {
 		super();
 	}
 
-	public TechListing(int id, Section session, TechnologyCategory technologyCategory, String technologyName,
-			String link, String metaDescription, String createdBy, Date createdDate, String lang) {
+	public TechListing(int id,  TechnologyCategory technologyCategory, String technologyName,
+			String link, String metaDescription, String createdBy, Date createdDate, String lang, String thumbnail,
+			String menu) {
 		super();
 		this.id = id;
-		this.session = session;
 		this.technologyCategory = technologyCategory;
 		this.technologyName = technologyName;
 		this.link = link;
@@ -60,6 +66,24 @@ public class TechListing {
 		this.createdBy = createdBy;
 		this.createdDate = createdDate;
 		this.lang = lang;
+		this.thumbnail = thumbnail;
+		this.menu = menu;
+	}
+
+	public String getThumbnail() {
+		return thumbnail;
+	}
+
+	public void setThumbnail(String thumbnail) {
+		this.thumbnail = thumbnail;
+	}
+
+	public String getMenu() {
+		return menu;
+	}
+
+	public void setMenu(String menu) {
+		this.menu = menu;
 	}
 
 	public TechnologyCategory getTechnologyCategory() {
@@ -86,13 +110,6 @@ public class TechListing {
 		this.id = id;
 	}
 
-	public Section getSession() {
-		return session;
-	}
-
-	public void setSession(Section session) {
-		this.session = session;
-	}
 
 	public String getTechnologyName() {
 		return technologyName;
