@@ -17,19 +17,19 @@ public class HomeListService {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@ManyToOne
-	@JoinColumn(name = "Service_List_ID", nullable = false)
+	@JoinColumn(name = "Service_List_ID", nullable = true)
 	private ServiceListing serviceListing;
 	
 	@ManyToOne
-	@JoinColumn(name = "Hero_Banner_ID", nullable = false)
+	@JoinColumn(name = "Hero_Banner_ID", nullable = true)
 	private HeroBanner heroBanner;
 	
 	@ManyToOne
-	@JoinColumn(name = "Related_New_ID", nullable = false)
+	@JoinColumn(name = "Related_New_ID", nullable = true)
 	private MediaList mediaList;
 	
 	@Column(name = "Lang")

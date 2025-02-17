@@ -17,8 +17,12 @@ public class HomeListMedia {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
+	
+	@ManyToOne
+	@JoinColumn(name = "AboutAwardRecognition_ID", nullable = true)
+	private AboutAwardRecognition aboutAwardRecognition;
 	
 	@Column(name = "Image")
 	private String image;
@@ -33,13 +37,23 @@ public class HomeListMedia {
 		super();
 	}
 	
-	public HomeListMedia(int id, Section session, String image, String description, String lang) {
+	public HomeListMedia(int id, Section session, AboutAwardRecognition aboutAwardRecognition, String image,
+			String description, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
+		this.aboutAwardRecognition = aboutAwardRecognition;
 		this.image = image;
 		this.description = description;
 		this.lang = lang;
+	}
+
+	public AboutAwardRecognition getAboutAwardRecognition() {
+		return aboutAwardRecognition;
+	}
+
+	public void setAboutAwardRecognition(AboutAwardRecognition aboutAwardRecognition) {
+		this.aboutAwardRecognition = aboutAwardRecognition;
 	}
 
 	public String getLang() {

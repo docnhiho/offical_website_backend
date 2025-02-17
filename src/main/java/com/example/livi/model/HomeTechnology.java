@@ -16,19 +16,19 @@ public class HomeTechnology {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@ManyToOne
-	@JoinColumn(name = "Tech_Listing_ID", nullable = false)
+	@JoinColumn(name = "Tech_Listing_ID", nullable = true)
 	private TechListing techListing;
 	
 	@ManyToOne
-	@JoinColumn(name = "Related_New_ID", nullable = false)
+	@JoinColumn(name = "Related_New_ID", nullable = true)
 	private MediaList mediaList;
 	
 	@ManyToOne
-	@JoinColumn(name = "Award_ID", nullable = false)
+	@JoinColumn(name = "Award_ID", nullable = true)
 	private AboutAwardRecognition AboutAwardRecognition;
 
 

@@ -51,6 +51,9 @@ public class HomeListMediaService {
 			if (homeListMedia.getLang() != null) {
 				existingEntity.setLang(homeListMedia.getLang());
 			}
+			if (homeListMedia.getAboutAwardRecognition() != null) {
+				existingEntity.setAboutAwardRecognition(homeListMedia.getAboutAwardRecognition());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);
 			}

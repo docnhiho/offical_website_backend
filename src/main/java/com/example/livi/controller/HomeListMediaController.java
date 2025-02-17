@@ -35,9 +35,10 @@ public class HomeListMediaController {
 	}
 
 	@PostMapping("/{sessionId}")
-	public ResponseEntity<?> add(@RequestParam("image") MultipartFile image,
-			@RequestParam("description") String description,
-			@RequestParam("lang") String lang,
+	public ResponseEntity<?> add(
+			@RequestParam(value = "image", required = false) MultipartFile image,
+			@RequestParam(value = "description", required = false) String description,
+			@RequestParam(value = "lang", required = false) String lang,
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
@@ -53,7 +54,8 @@ public class HomeListMediaController {
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<?> update(@RequestParam(value = "image", required = false) MultipartFile image,
+	public ResponseEntity<?> update(
+			@RequestParam(value = "image", required = false) MultipartFile image,
 			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "lang", required = false) String lang,
 			@PathVariable int id)

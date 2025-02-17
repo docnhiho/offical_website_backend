@@ -18,11 +18,11 @@ public class ClientBrandList {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@ManyToOne
-	@JoinColumn(name = "Brand_Type_ID", nullable = false)
+	@JoinColumn(name = "Brand_Type_ID", nullable = true)
 	private ClientBrandType clientBrandType;
 	
 	@Column(name = "Brand_Name")
