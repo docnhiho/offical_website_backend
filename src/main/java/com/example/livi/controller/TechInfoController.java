@@ -39,17 +39,17 @@ public class TechInfoController {
 	public ResponseEntity<?> add(
 			@RequestParam(value =  "image", required = false) MultipartFile image,
 			@RequestParam(value = "headline", required = false) String headline,
-			@RequestParam(value = "subheadlne", required = false) String subheadlne,
+			@RequestParam(value = "subheadline", required = false) String subheadline,
 			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "name", required = false) String name,
-			@RequestParam("Technology_ID") TechListing Technology_ID
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID
 			) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
 			TechInfo techInfo = new TechInfo();
 			techInfo.setHeadline(headline);
 			techInfo.setDescription(description);
-			techInfo.setSubheadline(subheadlne);
+			techInfo.setSubheadline(subheadline);
 			techInfo.setName(name);
 			techInfo.setTechListing(Technology_ID);
 			TechInfo savedEntity = techInfoSerivce.addInfo(techInfo,fileBytes);
@@ -63,10 +63,10 @@ public class TechInfoController {
 	public ResponseEntity<?> update(
 			@RequestParam(value =  "image", required = false) MultipartFile image,
 			@RequestParam(value = "headline", required = false) String headline,
-			@RequestParam(value = "subheadlne", required = false) String subheadlne,
+			@RequestParam(value = "subheadline", required = false) String subheadline,
 			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "name", required = false) String name,
-			@RequestParam("Technology_ID") TechListing Technology_ID,
+			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,
 			@PathVariable int id) throws IOException {
 		try {
 			byte[] fileBytes = null;
@@ -76,7 +76,7 @@ public class TechInfoController {
 			TechInfo techInfo = new TechInfo();
 			techInfo.setHeadline(headline);
 			techInfo.setDescription(description);
-			techInfo.setSubheadline(subheadlne);
+			techInfo.setSubheadline(subheadline);
 			techInfo.setName(name);
 			techInfo.setTechListing(Technology_ID);
 			TechInfo updatedEntity = techInfoSerivce.updateInfo(id, techInfo, fileBytes);

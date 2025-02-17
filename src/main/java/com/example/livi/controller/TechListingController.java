@@ -58,13 +58,13 @@ public class TechListingController {
 	public ResponseEntity<?> add(
 			@RequestParam(value = "thumbnail", required = false) MultipartFile thumbnail, 
 			@RequestParam(value =  "lang", required = false) String lang,	
-			@RequestParam("name") String name,	
-			@RequestParam("link") String link,	
-			@RequestParam("description") String description,	
-			@RequestParam("createBy") String createBy,	
-			@RequestParam("createDate") Date createDate,
-			@RequestParam(value =  "menu", required = false) String menu,	
-			@RequestParam("TechCategory_ID") TechnologyCategory TechCategory_ID)
+			@RequestParam(value = "name", required = false) String name,
+			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "description", required = false) String description,
+			@RequestParam(value = "createBy", required = false) String createBy,
+			@RequestParam(value = "createDate", required = false) Date createDate,
+			@RequestParam(value = "menu", required = false) String menu,
+			@RequestParam(value = "TechCategory_ID", required = false) TechnologyCategory TechCategory_ID)
 			throws IOException {
 		try {
 			byte[] fileBytes = thumbnail.getBytes();

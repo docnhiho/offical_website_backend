@@ -45,8 +45,9 @@ public class TechInfoSerivce {
 			if (techInfo.getTechListing() != null) {
 				existingEntity.setTechListing(techInfo.getTechListing());
 			}
-			if (techInfo.getHeadline() != null) {
-				existingEntity.setHeadline(techInfo.getHeadline());
+
+			if (techInfo.getSubheadline() != null) {
+				existingEntity.setSubheadline(techInfo.getSubheadline());
 			}
 
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
