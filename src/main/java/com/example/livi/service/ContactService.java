@@ -58,6 +58,9 @@ public class ContactService {
 		if (contact.getLang() != null) {
 			contact2.setLang(contact.getLang());
 		}
+		if (contact.getName() != null) {
+			contact2.setName(contact.getName());
+		}
 		return contactRepository.save(contact2);
 	}
 

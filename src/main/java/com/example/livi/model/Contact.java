@@ -34,10 +34,12 @@ public class Contact {
 	
 	@Column(name = "Lang")
 	private String lang;
-
+	
+	@Column(name = "Name")
+	private String name;
 
 	public Contact(int id, Section session, String office, String phoneNumber, String address, String mapLink,
-			String lang) {
+			String lang, String name) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -46,6 +48,15 @@ public class Contact {
 		this.address = address;
 		this.mapLink = mapLink;
 		this.lang = lang;
+		this.name = name;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public String getLang() {
