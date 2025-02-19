@@ -1,20 +1,19 @@
 package com.example.livi.service;
 
+import java.util.Base64;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import com.example.livi.model.ClientBrandList;
-import com.example.livi.model.Section;
 import com.example.livi.repository.ClientBrandListRepository;
-import com.example.livi.repository.SectionRepository;
 
 @Service
 public class ClientBrandListService {
 	@Autowired
 	private ClientBrandListRepository clientBrandListRepository;
-	@Autowired
-	private SectionRepository sessionRepository;
 
 	public List<ClientBrandList> getBrandLists() {
 		return clientBrandListRepository.findAll();
@@ -24,40 +23,47 @@ public class ClientBrandListService {
 		return clientBrandListRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
 
-	public ClientBrandList addClientBrandList(ClientBrandList clientBrandList, int sessionId) {
-		if (clientBrandList != null) {
-			Section session = sessionRepository.findById(sessionId)
-					.orElseThrow(() -> new RuntimeException("Page not found with id: " + sessionId));
-			clientBrandList.setSession(session);
-			return clientBrandListRepository.save(clientBrandList);
-		}
-		throw new IllegalArgumentException("Session cannot be null");
-	}
+	public ClientBrandList addClientBrandList(ClientBrandList clientBrandList, byte[] fileBytes) {
+		String base64Image = Base64.getEncoder().encodeToString(fileBytes);
+		clientBrandList.setImage(base64Image);
+		return clientBrandListRepository.save(clientBrandList);
 
-	public ClientBrandList updateBrandList(int id, ClientBrandList clientBrandList) {
-		ClientBrandList clientBrandList2 = getBrandListById(id);
-
-		if (clientBrandList.getName() != null) {
-			clientBrandList2.setName(clientBrandList.getName());
-		}
-		if (clientBrandList.getImage() != null) {
-			clientBrandList2.setImage(clientBrandList.getImage());
-		}
-		if (clientBrandList.getLink() != null) {
-			clientBrandList2.setLink(clientBrandList.getLink());
-		}
-		if (clientBrandList.getClientBrandType() != null) {
-			clientBrandList2.setClientBrandType(clientBrandList.getClientBrandType());
-		}
-		if (clientBrandList.getLang() != null) {
-			clientBrandList2.setLang(clientBrandList.getLang());
-		}
-		return clientBrandListRepository.save(clientBrandList2);
 	}
 	
+	
+	public ClientBrandList updateBrandList(int id, ClientBrandList clientBrandList, byte[] fileBytes) {
+		String base64Image = fileBytes != null && fileBytes.length > 0 ? Base64.getEncoder().encodeToString(fileBytes)
+				: null;
+		Optional<ClientBrandList> optional = clientBrandListRepository.findById(id);
+		if (optional.isPresent()) {
+			ClientBrandList existingEntity = optional.get();
+			if (clientBrandList.getLang() != null) {
+				existingEntity.setLang(clientBrandList.getLang());
+			}
+			if (clientBrandList.getClientBrandType() != null) {
+				existingEntity.setClientBrandType(null);
+			}
+			if (clientBrandList.getName() != null) {
+				existingEntity.setName(clientBrandList.getName());
+			}
+			if (clientBrandList.getLink() != null) {
+				existingEntity.setLink(clientBrandList.getLink());
+			}
+			if (clientBrandList.getNote() != null) {
+				existingEntity.setNote(clientBrandList.getNote());
+			}
+			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
+				existingEntity.setImage(base64Image);
+			}
+			return clientBrandListRepository.save(existingEntity);
+		} else {
+			throw new IllegalArgumentException("AboutAwardRecognition not found with ID " + id);
+		}
+	}
+
 	public void deleteClientBrandList(int id) {
-		if(!clientBrandListRepository.existsById(id)) {
-	        throw new RuntimeException("Banner not found with id: " + id);
+		if (!clientBrandListRepository.existsById(id)) {
+			throw new RuntimeException("Banner not found with id: " + id);
 		}
 		clientBrandListRepository.deleteById(id);
 	}

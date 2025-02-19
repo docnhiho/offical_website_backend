@@ -27,14 +27,8 @@ public class ClientBrandTypeService {
 		return clientBrandTypeRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
 
-	public ClientBrandType addClientBrandType(ClientBrandType clientBrandType, int sessionId) {
-		if (clientBrandType != null) {
-			Section session = sessionRepository.findById(sessionId)
-					.orElseThrow(() -> new RuntimeException("Page not found with id: " + sessionId));
-			clientBrandType.setSession(session);
+	public ClientBrandType addClientBrandType(ClientBrandType clientBrandType) {
 			return clientBrandTypeRepository.save(clientBrandType);
-		}
-		throw new IllegalArgumentException("Session cannot be null");
 	}
 
 	public ClientBrandType updaBrandType(int id, ClientBrandType clientBrandType) {

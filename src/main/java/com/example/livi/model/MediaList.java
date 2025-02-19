@@ -36,11 +36,12 @@ public class MediaList {
 	
 	@Column(name = "Lang")
 	private String lang;
-
 	
-
+	@Column(name = "Image")
+	private String image;
+	
 	public MediaList(int id, Section session, MediaType mediaType, String title, String link, String suggestSession,
-			String lang) {
+			String lang, String image) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -49,6 +50,15 @@ public class MediaList {
 		this.link = link;
 		this.suggestSession = suggestSession;
 		this.lang = lang;
+		this.image = image;
+	}
+
+	public String getImage() {
+		return image;
+	}
+
+	public void setImage(String image) {
+		this.image = image;
 	}
 
 	public MediaList() {

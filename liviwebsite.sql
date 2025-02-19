@@ -229,7 +229,7 @@ CREATE TABLE `ClientBrandList` (
   KEY `FK_ClientBrandList_Service` (`Service_ID`),
   CONSTRAINT `FK_Client_Session` FOREIGN KEY (`Section_ID`) REFERENCES `Section` (`ID`),
   CONSTRAINT `FK_ClientList_Client` FOREIGN KEY (`Brand_Type_ID`) REFERENCES `ClientBrandType` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -238,7 +238,7 @@ CREATE TABLE `ClientBrandList` (
 
 LOCK TABLES `ClientBrandList` WRITE;
 /*!40000 ALTER TABLE `ClientBrandList` DISABLE KEYS */;
-INSERT INTO `ClientBrandList` VALUES (1,NULL,1,'Smart ONE','nhat','','Lorem ipsum dolor sit amet consectetur.','en',NULL,NULL),(2,NULL,2,'Shinhan S2BRIDGE','minhnhat','','Lorem ipsum dolor sit amet consectetur.','en',NULL,NULL),(3,NULL,1,'DENIC','minhnhat','','Lorem ipsum dolor sit amet consectetur.','vn',NULL,NULL);
+INSERT INTO `ClientBrandList` VALUES (1,NULL,1,'Smart ONE','nhat','-','Lorem ipsum dolor sit amet consectetur.','en',NULL,NULL),(2,NULL,2,'Shinhan S2BRIDGE','minhnhat','-','Lorem ipsum dolor sit amet consectetur.','en',NULL,NULL),(3,NULL,1,'DENIC','minhnhat','-','Lorem ipsum dolor sit amet consectetur.','vn',NULL,NULL);
 /*!40000 ALTER TABLE `ClientBrandList` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -259,7 +259,7 @@ CREATE TABLE `ClientBrandType` (
   PRIMARY KEY (`ID`),
   KEY `Session_ID` (`Section_ID`),
   CONSTRAINT `clientbrandtype_ibfk_1` FOREIGN KEY (`Section_ID`) REFERENCES `Section` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -623,6 +623,7 @@ CREATE TABLE `MediaList` (
   `Link` varchar(255) DEFAULT NULL,
   `SuggestSession` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `Lang` varchar(100) DEFAULT 'en',
+  `Image` longtext,
   PRIMARY KEY (`ID`),
   KEY `FK_Session` (`Section_ID`),
   KEY `FK_Type` (`Type_ID`),
@@ -637,7 +638,7 @@ CREATE TABLE `MediaList` (
 
 LOCK TABLES `MediaList` WRITE;
 /*!40000 ALTER TABLE `MediaList` DISABLE KEYS */;
-INSERT INTO `MediaList` VALUES (1,1,1,'SOVAC 사.진.기 촬영영상 공개소식_(저시력자를 위한 AI 버스노선 번호...','https://lightvision.ai',NULL,'en'),(2,1,2,'[Monthly SOVAC] 사.진.기 6회!_라이트비전(주) 소개 영상','https://lightvision.ai',NULL,'en'),(3,1,1,'버스 노선번호 인식 AI엔진 솔루션','https://lightvision.ai',NULL,'en');
+INSERT INTO `MediaList` VALUES (1,1,1,'SOVAC 사.진.기 촬영영상 공개소식_(저시력자를 위한 AI 버스노선 번호...','https://lightvision.ai',NULL,'en',NULL),(2,1,2,'[Monthly SOVAC] 사.진.기 6회!_라이트비전(주) 소개 영상','https://lightvision.ai',NULL,'en',NULL),(3,1,1,'버스 노선번호 인식 AI엔진 솔루션','https://lightvision.ai',NULL,'en',NULL);
 /*!40000 ALTER TABLE `MediaList` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -667,7 +668,7 @@ CREATE TABLE `MediaType` (
 
 LOCK TABLES `MediaType` WRITE;
 /*!40000 ALTER TABLE `MediaType` DISABLE KEYS */;
-INSERT INTO `MediaType` VALUES (1,1,'News','New','nhat','en'),(2,1,'Videos','Videos','nhat','en');
+INSERT INTO `MediaType` VALUES (1,1,'News','New','Organizations or individuals using our products or services.','en'),(2,1,'Videos','Videos','Entities collaborating with us to enhance mutual business objectives.','en');
 /*!40000 ALTER TABLE `MediaType` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1510,4 +1511,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-02-19 15:36:02
+-- Dump completed on 2025-02-19 21:44:33

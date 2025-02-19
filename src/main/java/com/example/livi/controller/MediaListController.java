@@ -1,9 +1,13 @@
 package com.example.livi.controller;
 
+import java.io.IOException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import com.example.livi.model.MediaList;
+import com.example.livi.model.MediaType;
 import com.example.livi.service.MediaListService;
 
 @RestController
@@ -23,17 +27,60 @@ public class MediaListController {
 		return mediaListService.getMediaListById(id);
 	}
 	
-	@PostMapping("{sessionId}")
-	public MediaList addSession(@RequestBody MediaList mediaList, @PathVariable int sessionId) {
-		//TODO: process POST request
-		return mediaListService.addMediaList(mediaList, sessionId);
+	
+	@PostMapping("")
+	public ResponseEntity<?> add(
+			@RequestParam(value =  "image", required = false) MultipartFile image, 
+			@RequestParam(value = "lang", required = false) String lang,	
+			@RequestParam(value = "title", required = false) String title,	
+			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
+			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id)
+			throws IOException {
+		try {
+			byte[] fileBytes = image.getBytes();
+			MediaList mediaList = new MediaList();
+			mediaList.setTitle(title);
+			mediaList.setLang(lang);
+			mediaList.setLink(link);
+			mediaList.setMediaType(MediaType_Id);
+			mediaList.setSuggestSession(suggestSession);
+
+			MediaList savedEntity = mediaListService.addMediaList(mediaList, fileBytes);
+
+			return ResponseEntity.ok(savedEntity);
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.badRequest().body(e.getMessage());
+		}
 	}
 	
 	@PutMapping("/{id}")
-	public MediaList updateSession(@PathVariable int id, @RequestBody MediaList mediaList) {
-		return mediaListService.updateMediaList(id, mediaList);
+	public ResponseEntity<?> update(
+			@RequestParam(value =  "image", required = false) MultipartFile image, 
+			@RequestParam(value = "lang", required = false) String lang,	
+			@RequestParam(value = "title", required = false) String title,	
+			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
+			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id,
+			@PathVariable int id) throws IOException {
+		try {
+			byte[] fileBytes = null;
+			if (image != null) {
+				fileBytes = image.getBytes();
+			}
+			MediaList mediaList = new MediaList();
+			mediaList.setTitle(title);
+			mediaList.setLang(lang);
+			mediaList.setLink(link);
+			mediaList.setMediaType(MediaType_Id);
+			mediaList.setSuggestSession(suggestSession);
+			MediaList updatedEntity = mediaListService.updateMediaList(id, mediaList, fileBytes);
+
+			return ResponseEntity.ok(updatedEntity);
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.badRequest().body(e.getMessage());
+		}
 	}
-	
 	@DeleteMapping("/{id}")
 	public void deleteMediaList(@PathVariable int id) {
 		mediaListService.deleteMediaList(id);

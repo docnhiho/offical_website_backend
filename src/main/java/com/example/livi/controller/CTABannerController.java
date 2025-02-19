@@ -37,7 +37,8 @@ public class CTABannerController {
 	}
 
 	@PostMapping("/{sessionId}")
-	public ResponseEntity<?> add(@RequestParam("coverImage") MultipartFile coverImage, 
+	public ResponseEntity<?> add(
+			@RequestParam("coverImage") MultipartFile coverImage, 
 			@RequestParam("lang") String lang,	
 			@RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID,					
 			@PathVariable int sessionId)

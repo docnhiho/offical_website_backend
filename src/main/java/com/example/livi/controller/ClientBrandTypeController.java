@@ -32,10 +32,10 @@ public class ClientBrandTypeController {
 		return clientBrandTypeService.getcBrandTypeById(id);
 	}
 	
-	@PostMapping("{sessionId}")
-	public ClientBrandType addBrandType(@RequestBody ClientBrandType clientBrandType, @PathVariable int sessionId) {
+	@PostMapping("")
+	public ClientBrandType addBrandType(@RequestBody ClientBrandType clientBrandType) {
 		//TODO: process POST request
-		return clientBrandTypeService.addClientBrandType(clientBrandType, sessionId);
+		return clientBrandTypeService.addClientBrandType(clientBrandType);
 	}
 	
 	@PutMapping("/{id}")
