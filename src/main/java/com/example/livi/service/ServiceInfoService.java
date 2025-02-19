@@ -45,7 +45,7 @@ public class ServiceInfoService {
 				existingEntity.setSubheadline(serviceInfo.getSubheadline());
 			}
 			if (serviceInfo.getDescription() != null) {
-				existingEntity.setSubheadline(serviceInfo.getSubheadline());
+				existingEntity.setDescription(serviceInfo.getDescription());
 			}
 			if (serviceInfo.getName() != null) {
 				existingEntity.setName(serviceInfo.getName());
