@@ -29,7 +29,7 @@ public class ClientBrandList {
 	private String name;
 	
 	@Column(name = "Image")
-	private String imgae;
+	private String image;
 	
 	@Column(name = "Link")
 	private String link;
@@ -40,14 +40,16 @@ public class ClientBrandList {
 	@Column(name = "Lang")
 	private String lang;
 
-	public ClientBrandList(int id, Section session, ClientBrandType clientBrandType, String name, String imgae,
+
+
+	public ClientBrandList(int id, Section session, ClientBrandType clientBrandType, String name, String image,
 			String link, String note, String lang) {
 		super();
 		this.id = id;
 		this.session = session;
 		this.clientBrandType = clientBrandType;
 		this.name = name;
-		this.imgae = imgae;
+		this.image = image;
 		this.link = link;
 		this.note = note;
 		this.lang = lang;
@@ -97,12 +99,12 @@ public class ClientBrandList {
 		this.name = name;
 	}
 
-	public String getImgae() {
-		return imgae;
+	public String getImage() {
+		return image;
 	}
 
-	public void setImgae(String imgae) {
-		this.imgae = imgae;
+	public void setImage(String image) {
+		this.image = image;
 	}
 
 	public String getLink() {

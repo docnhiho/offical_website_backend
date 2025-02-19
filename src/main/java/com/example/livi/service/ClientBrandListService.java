@@ -4,13 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.example.livi.model.ClientBrandList;
-import com.example.livi.model.ClientBrandType;
-import com.example.livi.model.HeroBanner;
 import com.example.livi.model.Section;
 import com.example.livi.repository.ClientBrandListRepository;
-import com.example.livi.repository.HeroBannerRepository;
 import com.example.livi.repository.SectionRepository;
 
 @Service
@@ -44,8 +40,8 @@ public class ClientBrandListService {
 		if (clientBrandList.getName() != null) {
 			clientBrandList2.setName(clientBrandList.getName());
 		}
-		if (clientBrandList.getImgae() != null) {
-			clientBrandList2.setImgae(clientBrandList.getImgae());
+		if (clientBrandList.getImage() != null) {
+			clientBrandList2.setImage(clientBrandList.getImage());
 		}
 		if (clientBrandList.getLink() != null) {
 			clientBrandList2.setLink(clientBrandList.getLink());
