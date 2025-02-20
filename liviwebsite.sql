@@ -229,7 +229,7 @@ CREATE TABLE `ClientBrandList` (
   KEY `FK_ClientBrandList_Service` (`Service_ID`),
   CONSTRAINT `FK_Client_Session` FOREIGN KEY (`Section_ID`) REFERENCES `Section` (`ID`),
   CONSTRAINT `FK_ClientList_Client` FOREIGN KEY (`Brand_Type_ID`) REFERENCES `ClientBrandType` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1505,4 +1505,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-02-20 12:33:44
+-- Dump completed on 2025-02-20 12:43:26
