@@ -1,6 +1,7 @@
 package com.example.livi.controller;
 
 import java.io.IOException;
+import java.sql.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -35,6 +36,7 @@ public class MediaListController {
 			@RequestParam(value = "title", required = false) String title,	
 			@RequestParam(value = "link", required = false) String link,
 			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
+			@RequestParam(value = "date", required = false) Date date,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id)
 			throws IOException {
 		try {
@@ -44,6 +46,7 @@ public class MediaListController {
 			mediaList.setLang(lang);
 			mediaList.setLink(link);
 			mediaList.setMediaType(MediaType_Id);
+			mediaList.setDate(date);
 			mediaList.setSuggestSession(suggestSession);
 
 			MediaList savedEntity = mediaListService.addMediaList(mediaList, fileBytes);
@@ -60,6 +63,7 @@ public class MediaListController {
 			@RequestParam(value = "lang", required = false) String lang,	
 			@RequestParam(value = "title", required = false) String title,	
 			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "date", required = false) Date date,	
 			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id,
 			@PathVariable int id) throws IOException {
@@ -73,6 +77,7 @@ public class MediaListController {
 			mediaList.setLang(lang);
 			mediaList.setLink(link);
 			mediaList.setMediaType(MediaType_Id);
+			mediaList.setDate(date);
 			mediaList.setSuggestSession(suggestSession);
 			MediaList updatedEntity = mediaListService.updateMediaList(id, mediaList, fileBytes);
 

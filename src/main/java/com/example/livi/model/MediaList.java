@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.sql.Date;
 
 @Entity
 @Table(name = "MediaList")
@@ -18,11 +19,11 @@ public class MediaList {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@ManyToOne
-	@JoinColumn(name = "Type_ID", nullable = false)
+	@JoinColumn(name = "Type_ID", nullable = true)
 	private MediaType mediaType;
 	
 	@Column(name = "Title")
@@ -40,8 +41,12 @@ public class MediaList {
 	@Column(name = "Image")
 	private String image;
 	
+	@Column(name = "Date")
+	private Date date;
+	
+
 	public MediaList(int id, Section session, MediaType mediaType, String title, String link, String suggestSession,
-			String lang, String image) {
+			String lang, String image, Date date) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -51,6 +56,15 @@ public class MediaList {
 		this.suggestSession = suggestSession;
 		this.lang = lang;
 		this.image = image;
+		this.date = date;
+	}
+
+	public Date getDate() {
+		return date;
+	}
+
+	public void setDate(Date date) {
+		this.date = date;
 	}
 
 	public String getImage() {

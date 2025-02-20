@@ -41,7 +41,7 @@ public class DocumentBannerController {
 	
     @PostMapping("/{sessionId}")
     public ResponseEntity<DocumentBanner> uploadFile(
-            @PathVariable("sessionId") int sessionId,  // Lấy sessionId từ URL
+            @PathVariable("sessionId") int sessionId,  
             @RequestParam("file") MultipartFile file,
             @RequestParam("language") String language
     ) {

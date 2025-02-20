@@ -71,6 +71,9 @@ public class MediaListService {
 			if (mediaList.getMediaType() != null) {
 				existingEntity.setMediaType(mediaList.getMediaType());
 			}
+			if (mediaList.getDate() != null) {
+				existingEntity.setDate(mediaList.getDate());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);
 			}
