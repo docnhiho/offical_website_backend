@@ -35,6 +35,8 @@ public class MediaListController {
 			@RequestParam(value = "lang", required = false) String lang,	
 			@RequestParam(value = "title", required = false) String title,	
 			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "headline", required = false) String headline,
+			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
 			@RequestParam(value = "date", required = false) Date date,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id)
@@ -45,6 +47,8 @@ public class MediaListController {
 			mediaList.setTitle(title);
 			mediaList.setLang(lang);
 			mediaList.setLink(link);
+			mediaList.setDescription(description);
+			mediaList.setHeadline(headline);
 			mediaList.setMediaType(MediaType_Id);
 			mediaList.setDate(date);
 			mediaList.setSuggestSession(suggestSession);
@@ -63,6 +67,8 @@ public class MediaListController {
 			@RequestParam(value = "lang", required = false) String lang,	
 			@RequestParam(value = "title", required = false) String title,	
 			@RequestParam(value = "link", required = false) String link,
+			@RequestParam(value = "headline", required = false) String headline,
+			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "date", required = false) Date date,	
 			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id,
@@ -76,6 +82,8 @@ public class MediaListController {
 			mediaList.setTitle(title);
 			mediaList.setLang(lang);
 			mediaList.setLink(link);
+			mediaList.setDescription(description);
+			mediaList.setHeadline(headline);
 			mediaList.setMediaType(MediaType_Id);
 			mediaList.setDate(date);
 			mediaList.setSuggestSession(suggestSession);

@@ -77,6 +77,6 @@ public class TechKeyCapabilityService {
 		if(!techKeyCapabilityRepository.existsById(id)) {
 	        throw new RuntimeException("TechKeyCapability not found with id: " + id);
 		}
-		techKeyCapabilityRepository.deleteAllById(null);
+		techKeyCapabilityRepository.deleteById(id);
 	}
 }

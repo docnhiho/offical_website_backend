@@ -44,9 +44,15 @@ public class MediaList {
 	@Column(name = "Date")
 	private Date date;
 	
+	@Column(name = "Headline")
+	private String headline;
+	
+	@Column(name = "Description")
+	private String description;
+	
 
 	public MediaList(int id, Section session, MediaType mediaType, String title, String link, String suggestSession,
-			String lang, String image, Date date) {
+			String lang, String image, Date date, String headline, String description) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -57,6 +63,24 @@ public class MediaList {
 		this.lang = lang;
 		this.image = image;
 		this.date = date;
+		this.headline = headline;
+		this.description = description;
+	}
+
+	public String getHeadline() {
+		return headline;
+	}
+
+	public void setHeadline(String headline) {
+		this.headline = headline;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
 	}
 
 	public Date getDate() {

@@ -22,7 +22,7 @@ public class MediaType {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@OneToMany(mappedBy = "mediaType")
