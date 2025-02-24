@@ -45,11 +45,11 @@ public class HeroBannerController {
 	
 	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@RequestParam("image") MultipartFile image,
-			@RequestParam("headline") String headline, 
-			@RequestParam("subheadline") String subheadline,
-			@RequestParam("buttonText") String buttonText,
-			@RequestParam("Link") String link,
-			@RequestParam("Lang") String lang,
+			@RequestParam(value = "headline", required = false) String headline,
+			@RequestParam(value = "subheadline", required = false) String subheadline,
+			@RequestParam(value = "buttonText", required = false) String buttonText,
+			@RequestParam(value = "Link", required = false) String link,
+			@RequestParam(value = "Lang", required = false) String lang,
 			@RequestParam(value =  "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,					
 			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
 			@PathVariable int sessionId) throws IOException {
