@@ -1,6 +1,5 @@
 package com.example.livi.controller;
 
-import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,11 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.DocumentBanner;
+import com.example.livi.model.ServiceListing;
 import com.example.livi.service.DocumentBannerService;
-
-
 
 @RestController
 @RequestMapping("/documentbanner")
@@ -28,6 +25,8 @@ public class DocumentBannerController {
 
 	@Autowired
 	private DocumentBannerService documentBannerService;
+	
+	@Autowired
 	
 	@GetMapping("")
 	public List<DocumentBanner> getDocumentBanners() {
@@ -43,37 +42,40 @@ public class DocumentBannerController {
     public ResponseEntity<DocumentBanner> uploadFile(
             @PathVariable("sessionId") int sessionId,  
             @RequestParam("file") MultipartFile file,
-            @RequestParam("language") String language
+            @RequestParam("language") String language,
+            @RequestParam("ServiceListing_ID") ServiceListing ServiceListing_ID
     ) {
         try {
-            DocumentBanner savedBanner = documentBannerService.uploadFile(file, sessionId, language);
+            DocumentBanner savedBanner = documentBannerService.uploadFile(file, sessionId, language, ServiceListing_ID);
             return ResponseEntity.ok(savedBanner);
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(null);
+            e.printStackTrace(); 
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }
     }
     
     @GetMapping("/download/{id}")
     public ResponseEntity<byte[]> downloadFile(@PathVariable int id) {
-        try {
-            byte[] fileData = documentBannerService.downloadFile(id);
+    	  try {
+    	        DocumentBanner banner = documentBannerService.getDocumentBannerById(id);
+    	        byte[] fileData = documentBannerService.downloadFile(id);
 
-            // Lấy file mở rộng từ đường dẫn file và xác định loại MIME
-            String fileExtension = getFileExtension(fileData);
-            MediaType mediaType = getMediaTypeForFile(fileExtension);
+    	        String originalFileName = banner.getAttachement();  
+    	        String fileExtension = getFileExtension(originalFileName);  
+    	        MediaType mediaType = getMediaTypeForFile(fileExtension);  
 
-            return ResponseEntity.ok()
-                    .contentType(mediaType) // Đảm bảo content type đúng
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"file_" + id + "\"")
-                    .body(fileData);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    	        return ResponseEntity.ok()
+    	                .contentType(mediaType)
+    	                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + originalFileName + "\"")
+    	                .body(fileData);
+    	    } catch (Exception e) {
+    	        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    	    }
     }
     
-    private String getFileExtension(byte[] fileData) {
-        return "webp"; // Bạn có thể thay đổi điều này để tự động xác định phần mở rộng
+    private String getFileExtension(String fileName) {
+        int lastIndex = fileName.lastIndexOf(".");
+        return (lastIndex == -1) ? "" : fileName.substring(lastIndex + 1);
     }
 
     private MediaType getMediaTypeForFile(String extension) {
@@ -88,7 +90,9 @@ public class DocumentBannerController {
             case "pdf":
                 return MediaType.APPLICATION_PDF;
             default:
-                return MediaType.APPLICATION_OCTET_STREAM; // Dùng cho các loại file khác
+                return MediaType.APPLICATION_OCTET_STREAM;
         }
     }
+ 
+
 }

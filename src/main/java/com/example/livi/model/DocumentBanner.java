@@ -17,10 +17,10 @@ public class DocumentBanner {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Session_ID", nullable = false)
+	@JoinColumn(name = "Session_ID", nullable = true)
 	private Section session;
 	@ManyToOne
-	@JoinColumn(name = "ServiceListing_ID", nullable = false)
+	@JoinColumn(name = "ServiceListing_ID", nullable = true)
 	private ServiceListing serviceListing;
 	@Column(name = "Attachement")
 	private String attachement;
