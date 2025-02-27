@@ -48,6 +48,9 @@ public class AboutIntroductionService {
 		if(aboutIntroduction.getDescription() != null) {
 			aboutIntroduction2.setDescription(aboutIntroduction.getDescription());
 		}
+		if(aboutIntroduction.getLang() != null) {
+			aboutIntroduction2.setLang(aboutIntroduction.getLang());
+		}
 		return aboutIntroductionRepository.save(aboutIntroduction2);
 	}
 

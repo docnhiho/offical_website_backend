@@ -40,6 +40,9 @@ public class ServiceCategoryService {
 		if(serviceCategory.getcreateDate() != null) {
 			serviceCategory2.setcreateDate(serviceCategory.getcreateDate());
 		}
+		if(serviceCategory.getLang() != null) {
+			serviceCategory2.setLang(serviceCategory.getLang());
+		}
 		return serviceCategoryRepository.save(serviceCategory2);
 	}
 	

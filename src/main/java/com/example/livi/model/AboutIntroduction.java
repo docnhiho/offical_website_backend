@@ -28,19 +28,40 @@ public class AboutIntroduction {
 	
 	@Column(name = "Description")
 	private String description;
+	
+	@Column(name = "Lang")
+	private String lang;
 
 	public AboutIntroduction() {
 		super();
 	}
 
-	public AboutIntroduction(int id, Section session, String headline, String subHeadline, String description) {
+
+
+	public AboutIntroduction(int id, Section session, String headline, String subHeadline, String description,
+			String lang) {
 		super();
 		this.id = id;
 		this.session = session;
 		this.headline = headline;
 		this.subHeadline = subHeadline;
 		this.description = description;
+		this.lang = lang;
 	}
+
+
+
+	public String getLang() {
+		return lang;
+	}
+
+
+
+	public void setLang(String lang) {
+		this.lang = lang;
+	}
+
+
 
 	public int getId() {
 		return id;

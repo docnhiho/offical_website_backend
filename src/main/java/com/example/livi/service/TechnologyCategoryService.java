@@ -36,6 +36,9 @@ public class TechnologyCategoryService {
 		if(technologyCategory.getCreateDate() != null) {
 			technologyCategory.setCreateDate(technologyCategory.getCreateDate());
 		}
+		if(technologyCategory.getLang() != null) {
+			technologyCategory.setLang(technologyCategory.getLang());
+		}
 		return technologyCategoryRepository.save(technologyCategory2);
 	}
 

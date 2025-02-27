@@ -28,19 +28,39 @@ public class ServiceCategory {
 	
 	@Column(name = "Create_date")
 	private Date createDate;
+	
+	@Column(name = "Lang")
+	private String lang;
 
 	public ServiceCategory() {
 		super();
 	}
 
-	public ServiceCategory(int id, String name, String note, String createBy, Date createDate) {
+
+
+	public ServiceCategory(int id, String name, String note, String createBy, Date createDate, String lang) {
 		super();
 		this.id = id;
 		this.name = name;
 		this.note = note;
 		this.createBy = createBy;
 		this.createDate = createDate;
+		this.lang = lang;
 	}
+
+
+
+	public String getLang() {
+		return lang;
+	}
+
+
+
+	public void setLang(String lang) {
+		this.lang = lang;
+	}
+
+
 
 	public int getId() {
 		return id;
