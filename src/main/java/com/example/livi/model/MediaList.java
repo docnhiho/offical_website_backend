@@ -32,8 +32,8 @@ public class MediaList {
 	@Column(name = "Link")
 	private String link;
 	
-	@Column(name = "SuggestSession")
-	private String suggestSession;
+	@Column(name = "SuggVideo")
+	private Boolean suggVideo;
 	
 	@Column(name = "Lang")
 	private String lang;
@@ -50,21 +50,53 @@ public class MediaList {
 	@Column(name = "Description")
 	private String description;
 	
+	@Column(name = "SuggBlog")
+	private Boolean suggBlog;
+	
+	@Column(name = "HotSearch")
+	private Boolean hotSearch;
 
-	public MediaList(int id, Section session, MediaType mediaType, String title, String link, String suggestSession,
-			String lang, String image, Date date, String headline, String description) {
+	public MediaList(int id, Section session, MediaType mediaType, String title, String link, Boolean suggVideo,
+			String lang, String image, Date date, String headline, String description, Boolean suggBlog,
+			Boolean hotSearch) {
 		super();
 		this.id = id;
 		this.session = session;
 		this.mediaType = mediaType;
 		this.title = title;
 		this.link = link;
-		this.suggestSession = suggestSession;
+		this.suggVideo = suggVideo;
 		this.lang = lang;
 		this.image = image;
 		this.date = date;
 		this.headline = headline;
 		this.description = description;
+		this.suggBlog = suggBlog;
+		this.hotSearch = hotSearch;
+	}
+
+	public Boolean getSuggVideo() {
+		return suggVideo;
+	}
+
+	public void setSuggVideo(Boolean suggVideo) {
+		this.suggVideo = suggVideo;
+	}
+
+	public Boolean getSuggBlog() {
+		return suggBlog;
+	}
+
+	public void setSuggBlog(Boolean suggBlog) {
+		this.suggBlog = suggBlog;
+	}
+
+	public Boolean getHotSearch() {
+		return hotSearch;
+	}
+
+	public void setHotSearch(Boolean hotSearch) {
+		this.hotSearch = hotSearch;
 	}
 
 	public String getHeadline() {
@@ -151,13 +183,6 @@ public class MediaList {
 		this.link = link;
 	}
 
-	public String getSuggestSession() {
-		return suggestSession;
-	}
-
-	public void setSuggestSession(String suggestSession) {
-		this.suggestSession = suggestSession;
-	}
 	
 	
 

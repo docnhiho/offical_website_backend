@@ -65,9 +65,6 @@ public class MediaListService {
 			if (mediaList.getLink() != null) {
 				existingEntity.setLink(mediaList.getLink());
 			}
-			if (mediaList.getSuggestSession() != null) {
-				existingEntity.setSuggestSession(mediaList.getSuggestSession());
-			}
 			if (mediaList.getMediaType() != null) {
 				existingEntity.setMediaType(mediaList.getMediaType());
 			}
@@ -79,6 +76,15 @@ public class MediaListService {
 			}			
 			if (mediaList.getDescription() != null) {
 				existingEntity.setDescription(mediaList.getDescription());
+			}
+			if (mediaList.getHotSearch() != null) {
+				existingEntity.setHotSearch(mediaList.getHotSearch());
+			}
+			if (mediaList.getSuggBlog() != null) {
+				existingEntity.setSuggBlog(mediaList.getSuggBlog());
+			}
+			if (mediaList.getSuggVideo() != null) {
+				existingEntity.setSuggVideo(mediaList.getSuggVideo());
 			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);

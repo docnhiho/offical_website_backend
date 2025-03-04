@@ -37,8 +37,10 @@ public class MediaListController {
 			@RequestParam(value = "link", required = false) String link,
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "description", required = false) String description,
-			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
 			@RequestParam(value = "date", required = false) Date date,	
+			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,	
+			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,	
+			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id)
 			throws IOException {
 		try {
@@ -51,8 +53,9 @@ public class MediaListController {
 			mediaList.setHeadline(headline);
 			mediaList.setMediaType(MediaType_Id);
 			mediaList.setDate(date);
-			mediaList.setSuggestSession(suggestSession);
-
+			mediaList.setSuggBlog(suggBlog);
+			mediaList.setHotSearch(hotSearch);
+			mediaList.setSuggVideo(suggVideo);
 			MediaList savedEntity = mediaListService.addMediaList(mediaList, fileBytes);
 
 			return ResponseEntity.ok(savedEntity);
@@ -70,7 +73,9 @@ public class MediaListController {
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "description", required = false) String description,
 			@RequestParam(value = "date", required = false) Date date,	
-			@RequestParam(value = "suggestSession", required = false) String suggestSession,	
+			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,	
+			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,	
+			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,	
 			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id,
 			@PathVariable int id) throws IOException {
 		try {
@@ -86,7 +91,9 @@ public class MediaListController {
 			mediaList.setHeadline(headline);
 			mediaList.setMediaType(MediaType_Id);
 			mediaList.setDate(date);
-			mediaList.setSuggestSession(suggestSession);
+			mediaList.setSuggBlog(suggBlog);
+			mediaList.setHotSearch(hotSearch);
+			mediaList.setSuggVideo(suggVideo);
 			MediaList updatedEntity = mediaListService.updateMediaList(id, mediaList, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);
