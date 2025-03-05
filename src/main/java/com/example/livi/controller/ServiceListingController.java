@@ -39,6 +39,16 @@ public class ServiceListingController {
 		return serviceListingService.getServiceListingById(id);
 	}
 	
+	@GetMapping("/category/{categoryId}")
+	public List<ServiceListing> getServiceByCategory(@PathVariable int categoryId){
+		return serviceListingService.getServiceByCategory(categoryId);
+	}
+	
+	@GetMapping("/lang/{lang}")
+	public List<ServiceListing> getServiceByLang(@PathVariable String lang){
+		return serviceListingService.getServiceByLang(lang);
+	}
+	
 //	@PostMapping("/{sessionId}")
 //	public ServiceListing addServiceListing(@RequestBody ServiceListing serviceListing, @PathVariable int sessionId) {
 //		//TODO: process POST request

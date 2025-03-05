@@ -33,9 +33,15 @@ public class TechListingService {
 		String base64Image = Base64.getEncoder().encodeToString(fileBytes);
 		techListing.setThumbnail(base64Image);
 		return techListingRepository.save(techListing);
-
 	}
-
+	
+	public List<TechListing> getTechListingsByCategory(int id){
+		return techListingRepository.findByTechnologyCategory_Id(id);
+	}
+	
+	public List<TechListing> getTechListingsByLang(String lang){
+		return techListingRepository.findByLang(lang);
+	}
 //	public TechListing updateTechListing(int id, TechListing techListing) {
 //		TechListing techListing2 = geTechListingById(id);
 //

@@ -42,6 +42,14 @@ public class TechListingController {
 		return techListingService.geTechListingById(id);
 	}
 	
+	@GetMapping("/category/{id}")
+	public List<TechListing>getTechListingsByCategory(@PathVariable int id){
+		return techListingService.getTechListingsByCategory(id);
+	}
+	@GetMapping("/lang/{lang}")
+	public List<TechListing>getTechListingsByLang(@PathVariable String lang){
+		return techListingService.getTechListingsByLang(lang);
+	}
 	
 //	@PostMapping("/{sessionId}")
 //	public TechListing addTechListing(@RequestBody TechListing techListing, @PathVariable int sessionId) {

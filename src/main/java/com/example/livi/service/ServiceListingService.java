@@ -29,15 +29,12 @@ public class ServiceListingService {
 		return serviceListingRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
 
-//	public ServiceListing addServiceListing(ServiceListing serviceListing, int sessionId) {
-//		if (serviceListing != null) {
-//			Section session = sessionRepository.findById(sessionId)
-//					.orElseThrow(() -> new RuntimeException("Page not found with id: " + sessionId));
-//			serviceListing.setSession(session);
-//			return serviceListingRepository.save(serviceListing);
-//		}
-//		throw new IllegalArgumentException("Session cannot be null");
-//	}
+	public List<ServiceListing> getServiceByCategory(int categoryId){
+		return serviceListingRepository.findByServiceCategory_Id(categoryId);
+	}
+	public List<ServiceListing> getServiceByLang(String lang){
+		return serviceListingRepository.findByLang(lang);
+	}
 	
 	public ServiceListing addServiceListing(ServiceListing serviceListing, byte[] fileBytes) {
 		String base64Image = Base64.getEncoder().encodeToString(fileBytes);
