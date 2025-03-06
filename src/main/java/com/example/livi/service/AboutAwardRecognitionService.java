@@ -31,6 +31,10 @@ public class AboutAwardRecognitionService {
 	public List<AboutAwardRecognition> getAboutAwardRecognitions() {
 		return aboutAwardRecognitionRepository.findAll();
 	}
+	
+	public List<AboutAwardRecognition> getAboutAwardRecognitionsByLang(String lang) {
+		return aboutAwardRecognitionRepository.findByLang(lang);
+	}
 
 	public AboutAwardRecognition getAboutAwardRecognitionById(int id) {
 		return aboutAwardRecognitionRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

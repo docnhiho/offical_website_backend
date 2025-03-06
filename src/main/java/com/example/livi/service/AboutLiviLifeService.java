@@ -31,7 +31,9 @@ public class AboutLiviLifeService {
 	public AboutLiviLife getAboutLiviLifeById(int id) {
 		return aboutLiviLifeRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
-	
+	public List<AboutLiviLife> getAboutLiviLifesByLang(String lang){
+		return aboutLiviLifeRepository.findByLang(lang);
+	}
 	
 	public AboutLiviLife addAboutLiviLife(AboutLiviLife aboutLiviLife, int sessionId, byte[] fileBytes) {
 		String base64Image = Base64.getEncoder().encodeToString(fileBytes);

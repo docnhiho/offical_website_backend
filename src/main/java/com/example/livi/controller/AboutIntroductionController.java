@@ -26,6 +26,11 @@ public class AboutIntroductionController {
 		return aboutIntroductionService.getAboutIntroductions();
 	}
 	
+	@GetMapping("/lang/{lang}")
+	public List<AboutIntroduction> getAboutIntroductionsbyLang(@PathVariable String lang) {
+		return aboutIntroductionService.getAboutIntroductionsByLang(lang);
+	}
+	
 	@GetMapping("/{id}")
 	public AboutIntroduction getAboutIntroductionbyId(@PathVariable int id) {
 		return aboutIntroductionService.getAboutIntroductionbyId(id);

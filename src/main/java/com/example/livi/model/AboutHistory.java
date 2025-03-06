@@ -30,11 +30,13 @@ public class AboutHistory {
 	private String description;
 	
 	@Column(name = "Lang")
-	private String Lang;
+	private String lang;
 	
 	public AboutHistory() {
 		super();
 	}
+
+
 
 	public AboutHistory(int id, Section session, String year, String month, String description, String lang) {
 		super();
@@ -43,16 +45,20 @@ public class AboutHistory {
 		this.year = year;
 		this.month = month;
 		this.description = description;
-		Lang = lang;
+		this.lang = lang;
 	}
 
+
+
 	public String getLang() {
-		return Lang;
+		return lang;
 	}
 
 	public void setLang(String lang) {
-		Lang = lang;
+		this.lang = lang;
 	}
+
+
 
 	public int getId() {
 		return id;

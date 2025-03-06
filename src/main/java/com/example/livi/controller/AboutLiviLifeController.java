@@ -33,7 +33,11 @@ public class AboutLiviLifeController {
 	public List<AboutLiviLife> getAllSessions() {
 		return aboutLiviLifeService.getAboutLiviLifes();
 	}
-
+	@GetMapping("/lang/{lang}")
+	public List<AboutLiviLife> getAllSessionsByLang(@PathVariable String lang) {
+		return aboutLiviLifeService.getAboutLiviLifesByLang(lang);
+	}
+	
 	@GetMapping("/{id}")
 	public AboutLiviLife getAllSessionsById(@PathVariable int id) {
 		return aboutLiviLifeService.getAboutLiviLifeById(id);

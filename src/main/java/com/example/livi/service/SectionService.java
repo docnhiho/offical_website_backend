@@ -27,6 +27,11 @@ public class SectionService  {
 		// TODO Auto-generated method stub
 		return sessionRepository.findAll();
 	}
+	
+	public List<Section> getAllSessionsByLang(int pageId, String lang) {
+		// TODO Auto-generated method stub
+		return sessionRepository.findByPage_IdAndLangContainingIgnoreCase(pageId, lang);
+	}
 
 //	public Session addSession(Session session, int pageId) {
 //		if (session != null) {

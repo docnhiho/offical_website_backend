@@ -33,6 +33,12 @@ public class HomeAboutUsController {
 		return homeAboutUsService.getHomeAboutUsById(id);
 	}
 	
+	@GetMapping("/lang/{lang}")
+	public List<HomeAboutUs> getAboutUsByLang(@PathVariable String lang) {
+		return homeAboutUsService.getAboutUsByLang(lang);
+	}
+	
+	
 	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@RequestParam("image") MultipartFile image,
 			@RequestParam("headline") String headline, 

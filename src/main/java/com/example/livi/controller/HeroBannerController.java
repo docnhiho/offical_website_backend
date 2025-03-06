@@ -5,25 +5,20 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.scheduling.config.ScheduledTasksBeanDefinitionParser;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.HeroBanner;
-import com.example.livi.model.Section;
 import com.example.livi.model.ServiceListing;
 import com.example.livi.model.TechListing;
 import com.example.livi.service.HeroBannerService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
@@ -36,6 +31,11 @@ public class HeroBannerController {
 	@GetMapping("")
 	public List<HeroBanner> getAllBanners() {
 		return heroBannerService.getAllBanner();
+	}
+	
+	@GetMapping("/lang/{lang}")
+	public List<HeroBanner> getAllBannersByLang(@PathVariable String lang) {
+		return heroBannerService.getAllBannerByLang(lang);
 	}
 	
 	@GetMapping("/{id}")

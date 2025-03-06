@@ -21,6 +21,10 @@ public class AboutIntroductionService {
 		return aboutIntroductionRepository.findAll();
 	}
 	
+	public List<AboutIntroduction> getAboutIntroductionsByLang(String lang){
+		return aboutIntroductionRepository.findByLang(lang);
+	}
+	
 	public AboutIntroduction getAboutIntroductionbyId(int id) {
 		return aboutIntroductionRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

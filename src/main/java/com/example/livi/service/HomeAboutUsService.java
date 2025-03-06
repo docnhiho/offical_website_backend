@@ -27,6 +27,10 @@ public class HomeAboutUsService {
 		return homeAboutUsRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
 	
+	public List<HomeAboutUs> getAboutUsByLang(String lang) {
+		return homeAboutUsRepository.findByLang(lang);
+	}
+	
 	public HomeAboutUs addHomeAboutUs(HomeAboutUs homeAboutUs, int sessionId, byte[] fileBytes) {
 		String base64Image = Base64.getEncoder().encodeToString(fileBytes);
 		Section session = sessionRepository.findById(sessionId)

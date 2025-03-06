@@ -21,6 +21,10 @@ public class AboutHistoryService {
 		return aboutHistoryRepository.findAll();
 	}
 
+	public List<AboutHistory> getAboutHistoryByLang(String lang) {
+		return aboutHistoryRepository.findByLang(lang);
+	}
+	
 	public AboutHistory getAboutHistoryById(int id) {
 		return aboutHistoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

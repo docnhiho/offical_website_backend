@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.livi.model.AboutHistory;
-import com.example.livi.model.Section;
 import com.example.livi.service.AboutHistoryService;
 
 @RestController
@@ -26,6 +25,11 @@ public class AboutHistoryController {
 	@GetMapping("")
 	public List<AboutHistory> getAboutHistories() {
 		return aboutHistoryService.getAboutHistory();
+	}
+	
+	@GetMapping("/lang/{lang}")
+	public List<AboutHistory> getAboutHistoriesByLang(@PathVariable String lang) {
+		return aboutHistoryService.getAboutHistoryByLang(lang);
 	}
 	
 	@GetMapping("{id}")

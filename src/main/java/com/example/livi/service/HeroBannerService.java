@@ -7,9 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.HeroBanner;
-import com.example.livi.model.Page;
 import com.example.livi.model.Section;
 import com.example.livi.repository.HeroBannerRepository;
 import com.example.livi.repository.SectionRepository;
@@ -29,6 +27,9 @@ public class HeroBannerService {
 
 	public List<HeroBanner> getAllBanner() {
 		return heroBannerRepository.findAll();
+	}
+	public List<HeroBanner> getAllBannerByLang(String lang) {
+		return heroBannerRepository.findByLang(lang);
 	}
 
 	public HeroBanner getBannerById(int id) {

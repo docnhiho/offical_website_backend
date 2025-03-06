@@ -47,6 +47,10 @@ public class AboutAwardRecognitionController {
 		return aboutAwardRecognitionService.getAboutAwardRecognitionById(id);
 	}
 
+	@GetMapping("/lang/{lang}")
+	public List<AboutAwardRecognition> getAboutAwardRecognitionsByLang(@PathVariable String lang) {
+		return aboutAwardRecognitionService.getAboutAwardRecognitionsByLang(lang);
+	}
 
 	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@PathVariable int sessionId, @RequestParam("file") MultipartFile file,

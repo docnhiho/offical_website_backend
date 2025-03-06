@@ -13,12 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.Section;
 import com.example.livi.service.SectionService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/section")
@@ -31,6 +29,13 @@ public class SectionController {
 	@GetMapping("")
 	public List<Section> getAllSessions() {
 		return sessionService.getAllSessions();
+	}
+	
+	@GetMapping("search")
+	public List<Section> getAllSessionsByLang(
+			@RequestParam int pageId,
+			@RequestParam String lang) {
+		return sessionService.getAllSessionsByLang(pageId, lang);
 	}
 	
 	@GetMapping("{id}")
