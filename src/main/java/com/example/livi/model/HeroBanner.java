@@ -42,6 +42,7 @@ public class HeroBanner {
 	@Column(name = "Lang")
 	private String lang;
 
+
 	public HeroBanner(int id, Section session, ServiceListing serviceListing, TechListing techListing, String image,
 			String headLine, String subHeadline, String buttonText, String link, String lang) {
 		super();
@@ -56,6 +57,8 @@ public class HeroBanner {
 		this.link = link;
 		this.lang = lang;
 	}
+
+
 
 	public TechListing getTechListing() {
 		return techListing;

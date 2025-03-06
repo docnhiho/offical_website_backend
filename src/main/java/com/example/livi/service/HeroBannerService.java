@@ -31,7 +31,10 @@ public class HeroBannerService {
 	public List<HeroBanner> getAllBannerByLang(String lang) {
 		return heroBannerRepository.findByLang(lang);
 	}
-
+	public List<HeroBanner> getAllBannerByLangAndPageId( int pageId, String lang) {
+		return heroBannerRepository.findBySession_Page_IdAndLang(pageId ,lang);
+	}
+	
 	public HeroBanner getBannerById(int id) {
 		return heroBannerRepository.findById(id).orElseThrow(() -> new RuntimeException("BANNER not found"));
 	}

@@ -11,4 +11,5 @@ import com.example.livi.model.HeroBanner;
 @Repository
 public interface HeroBannerRepository extends JpaRepository<HeroBanner, Integer>{
 	List<HeroBanner> findByLang(String lang);
+	List<HeroBanner> findBySession_Page_IdAndLang(int pageId, String lang);
 }

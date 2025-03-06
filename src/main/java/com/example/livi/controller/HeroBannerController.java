@@ -32,17 +32,22 @@ public class HeroBannerController {
 	public List<HeroBanner> getAllBanners() {
 		return heroBannerService.getAllBanner();
 	}
-	
+
 	@GetMapping("/lang/{lang}")
 	public List<HeroBanner> getAllBannersByLang(@PathVariable String lang) {
 		return heroBannerService.getAllBannerByLang(lang);
 	}
-	
+
+	@GetMapping("/search")
+	public List<HeroBanner> getAllBannerByLangAndPageId(@RequestParam int pageId, @RequestParam String lang) {
+		return heroBannerService.getAllBannerByLangAndPageId(pageId, lang);
+	}
+
 	@GetMapping("/{id}")
 	public HeroBanner getBannerById(@PathVariable int id) {
 		return heroBannerService.getBannerById(id);
 	}
-	
+
 	@PostMapping("/{sessionId}")
 	public ResponseEntity<?> add(@RequestParam("image") MultipartFile image,
 			@RequestParam(value = "headline", required = false) String headline,
@@ -50,8 +55,8 @@ public class HeroBannerController {
 			@RequestParam(value = "buttonText", required = false) String buttonText,
 			@RequestParam(value = "Link", required = false) String link,
 			@RequestParam(value = "Lang", required = false) String lang,
-			@RequestParam(value =  "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,					
-			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
+			@RequestParam(value = "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
+			@RequestParam(value = "Technology_ID", required = false) TechListing Technology_ID,
 			@PathVariable int sessionId) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
@@ -63,8 +68,7 @@ public class HeroBannerController {
 			heroBanner.setLang(lang);
 			heroBanner.setServiceListing(ServiceListing_ID);
 			heroBanner.setTechListing(Technology_ID);
-			HeroBanner savedEntity = heroBannerService.addSBanner(heroBanner, sessionId,
-					fileBytes);
+			HeroBanner savedEntity = heroBannerService.addSBanner(heroBanner, sessionId, fileBytes);
 
 			return ResponseEntity.ok(savedEntity);
 		} catch (IllegalArgumentException e) {
@@ -72,7 +76,6 @@ public class HeroBannerController {
 		}
 	}
 
-	
 	@PutMapping("/{id}")
 	public ResponseEntity<?> update(@RequestParam(value = "image", required = false) MultipartFile image,
 			@RequestParam(value = "headline", required = false) String headline,
@@ -81,8 +84,8 @@ public class HeroBannerController {
 			@RequestParam(value = "Link", required = false) String link,
 			@RequestParam(value = "Lang", required = false) String lang,
 			@RequestParam(value = "ServiceListing_ID", required = false) ServiceListing ServiceListing_ID,
-			@RequestParam(value =  "Technology_ID", required = false) TechListing Technology_ID,					
-			@PathVariable int id) throws IOException {
+			@RequestParam(value = "Technology_ID", required = false) TechListing Technology_ID, @PathVariable int id)
+			throws IOException {
 		try {
 			byte[] fileBytes = null;
 			if (image != null) {
@@ -104,7 +107,7 @@ public class HeroBannerController {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}
 	}
-	
+
 	@DeleteMapping("/{id}")
 	public void deleteBanner(@PathVariable int id) {
 		heroBannerService.deleteBanner(id);
