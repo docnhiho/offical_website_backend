@@ -22,6 +22,10 @@ public class MediaTypeService {
 		return mediaTypeRepository.findAll();
 	}
 	
+	public List<MediaType> getMediaTypesByLang(String lang){
+		return mediaTypeRepository.findByLang(lang);
+	}
+	
 	public MediaType getMediaTypeById(int id) {
 		return mediaTypeRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

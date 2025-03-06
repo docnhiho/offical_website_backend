@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.livi.model.MediaType;
-import com.example.livi.model.Section;
 import com.example.livi.service.MediaTypeService;
 
 @RestController
@@ -25,6 +24,11 @@ public class MediaTypeController {
 	@GetMapping("")
 	public List<MediaType> getAllSessions() {
 		return mediaTypeService.getMediaTypes();
+	}
+	
+	@GetMapping("/lang/{lang}")
+	public List<MediaType> getAllSessionsByLang(@PathVariable String lang) {
+		return mediaTypeService.getMediaTypesByLang(lang);
 	}
 	
 	@GetMapping("{id}")
