@@ -26,6 +26,11 @@ public class ServiceCategoryController {
 		return serviceCategoryService.getCategories();
 	}
 	
+	@GetMapping("/lang/{lang}")
+	public List<ServiceCategory> getAllSessionsByLang(@PathVariable String lang) {
+		return serviceCategoryService.getCategoriesByLang(lang);
+	}
+	
 	@GetMapping("{id}")
 	public ServiceCategory getServiceCategorybyId(@PathVariable int id) {
 		return serviceCategoryService.getCategorybyId(id);

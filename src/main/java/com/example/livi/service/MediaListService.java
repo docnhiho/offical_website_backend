@@ -20,6 +20,10 @@ public class MediaListService {
 	public List<MediaList> getMediaLists() {
 		return mediaListRepository.findAll();
 	}
+	
+	public List<MediaList> getMediaListsByLang(String lang) {
+		return mediaListRepository.findByLang(lang);
+	}
 
 	public MediaList getMediaListById(int id) {
 		return mediaListRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

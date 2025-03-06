@@ -23,6 +23,10 @@ public class MediaListController {
 		return mediaListService.getMediaLists();
 	}
 	
+	@GetMapping("/lang/{lang}")
+	public List<MediaList> getAllSessionsByLang(@PathVariable String lang) {
+		return mediaListService.getMediaListsByLang(lang);
+	}
 	@GetMapping("{id}")
 	public MediaList getSessionById(@PathVariable int id) {
 		return mediaListService.getMediaListById(id);

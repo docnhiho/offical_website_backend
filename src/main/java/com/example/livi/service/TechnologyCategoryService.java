@@ -13,6 +13,10 @@ public class TechnologyCategoryService {
 	public List<TechnologyCategory> getAllBanner() {
 		return technologyCategoryRepository.findAll();
 	}
+	
+	public List<TechnologyCategory> getAllBannerByLang(String lang) {
+		return technologyCategoryRepository.findByLang(lang);
+	}
 
 	public TechnologyCategory getTechnologyCategorybyId(int id) {
 		return technologyCategoryRepository.findById(id).orElseThrow(() -> new RuntimeException("BANNER not found"));

@@ -31,6 +31,11 @@ public class TechnologyCategoryController {
 		return technologyCategoryService.getTechnologyCategorybyId(id);
 	}
 	
+	@GetMapping("/lang/{lang}")
+	public List<TechnologyCategory> getAllCategoriesByLang(@PathVariable String lang) {
+		return technologyCategoryService.getAllBannerByLang(lang);
+	}
+	
 	@PostMapping("")
 	public TechnologyCategory addTechnologyCategory(@RequestBody TechnologyCategory technologyCategory) {
 		//TODO: process POST request

@@ -18,6 +18,10 @@ public class ServiceCategoryService {
 		return serviceCategoryRepository.findAll();
 	}
 	
+	public List<ServiceCategory> getCategoriesByLang(String lang){
+		return serviceCategoryRepository.findByLang(lang);
+	}
+	
 	public ServiceCategory getCategorybyId(int id) {
 		return serviceCategoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
