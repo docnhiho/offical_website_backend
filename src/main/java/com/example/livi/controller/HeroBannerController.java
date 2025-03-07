@@ -45,7 +45,7 @@ public class HeroBannerController {
 	
 	@GetMapping("/searchservice")
 	public List<HeroBanner> getAllBannerByLangAndServiceId(@RequestParam int serviceId, @RequestParam String lang) {
-		return heroBannerService.getAllBannerByTechIdAndLang(serviceId, lang);
+		return heroBannerService.getAllBannerByServiceIdAndLang(serviceId, lang);
 	}
 	
 	@GetMapping("/searchtech")
