@@ -22,6 +22,10 @@ public class HomeTechnologyService {
 		return homeTechnologyRepository.findAll();
 	}
 	
+	public List<HomeTechnology> geTechnologiesByLang(String lang){
+		return homeTechnologyRepository.findByTechListing_Lang(lang);
+	}
+	
 	public HomeTechnology geTechnologyById(int id) {
 		return homeTechnologyRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

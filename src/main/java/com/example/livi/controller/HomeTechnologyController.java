@@ -27,6 +27,10 @@ public class HomeTechnologyController {
 	public List<HomeTechnology> geTechnologies() {
 		return homeTechnologyService.geTechnologies();
 	}
+	@GetMapping("lang/{lang}")
+	public List<HomeTechnology> geTechnologiesByLang(@PathVariable String lang) {
+		return homeTechnologyService.geTechnologiesByLang(lang);
+	}
 	
 	@GetMapping("{id}")
 	public HomeTechnology geHomeTechnology(@PathVariable int id) {

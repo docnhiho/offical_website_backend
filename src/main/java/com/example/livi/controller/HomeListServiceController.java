@@ -27,6 +27,11 @@ public class HomeListServiceController {
 		return homeListServiceService.getHomeListServices();
 	}
 	
+	@GetMapping("lang/{lang}")
+	public List<HomeListService> getAllSessionsByLang(@PathVariable String lang) {
+		return homeListServiceService.getHomeListServicesByLang(lang);
+	}
+	
 	@GetMapping("{id}")
 	public HomeListService getSessionById(@PathVariable int id) {
 		return homeListServiceService.getHomeListServiceById(id);

@@ -25,6 +25,10 @@ public class HomeRelatedNewController {
 	public List<HomeRelatedNew> getAllNews() {
 		return homeRelatedNewService.getAllNews();
 	}
+	@GetMapping("lang/{lang}")
+	public List<HomeRelatedNew> getAllNewsByLang(@PathVariable String lang) {
+		return homeRelatedNewService.getAllNewsByLang(lang);
+	}
 	
 	@GetMapping("{id}")
 	public HomeRelatedNew getNewById(@PathVariable int id) {

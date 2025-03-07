@@ -26,6 +26,10 @@ public class ContactController {
 	public List<Contact> getAllSessions() {
 		return contactService.getContacts();
 	}
+	@GetMapping("lang/{lang}")
+	public List<Contact> getAllSessionsByLang(String lang) {
+		return contactService.getContactsByLang(lang);
+	}
 	
 	@GetMapping("{id}")
 	public Contact getSessionById(@PathVariable int id) {

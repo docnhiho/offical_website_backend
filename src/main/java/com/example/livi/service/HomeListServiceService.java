@@ -5,10 +5,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.livi.model.HeroBanner;
 import com.example.livi.model.HomeListService;
 import com.example.livi.model.Section;
-import com.example.livi.repository.HeroBannerRepository;
 import com.example.livi.repository.HomeListServiceRepository;
 import com.example.livi.repository.SectionRepository;
 
@@ -24,6 +22,10 @@ public class HomeListServiceService {
 		return homeListServiceRepository.findAll();
 	}
 
+	public List<HomeListService> getHomeListServicesByLang(String lang) {
+		return homeListServiceRepository.findByServiceListing_Lang(lang);
+	}
+	
 	public HomeListService getHomeListServiceById(int id) {
 		return homeListServiceRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

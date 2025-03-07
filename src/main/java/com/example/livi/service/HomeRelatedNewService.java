@@ -15,6 +15,10 @@ public class HomeRelatedNewService {
 	public List<HomeRelatedNew> getAllNews() {
 		return homeRelatedNewRepository.findAll();
 	}
+	
+	public List<HomeRelatedNew> getAllNewsByLang(String lang) {
+		return homeRelatedNewRepository.findByMediaList_Lang(lang);
+	}
 
 	public HomeRelatedNew getNewById(int id) {
 		return homeRelatedNewRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

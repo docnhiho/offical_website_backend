@@ -6,10 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.livi.model.Contact;
-import com.example.livi.model.HeroBanner;
 import com.example.livi.model.Section;
 import com.example.livi.repository.ContactRepository;
-import com.example.livi.repository.HeroBannerRepository;
 import com.example.livi.repository.SectionRepository;
 
 @Service
@@ -24,6 +22,10 @@ public class ContactService {
 
 	public List<Contact> getContacts() {
 		return contactRepository.findAll();
+	}
+	
+	public List<Contact> getContactsByLang(String lang) {
+		return contactRepository.findByLang(lang);
 	}
 
 	public Contact getContactById(int id) {
