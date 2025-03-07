@@ -29,6 +29,11 @@ public class ServiceKeyFeaturesController {
 		return serviceKeyFeatures.getServiceKeyFeatures();
 	}
 	
+	@GetMapping("search")
+	public List<ServiceKeyFeatures> getKeyFeaturesByIdAndLang(@RequestParam int id, @RequestParam String lang) {
+		return serviceKeyFeatures.getServiceKeyFeaturesByIdAndLang(id, lang);
+	}
+	
 	@GetMapping("{id}")
 	public ServiceKeyFeatures getServiceKeyFeaturesById(@PathVariable int id) {
 		return serviceKeyFeatures.getServiceKeyFeaturesById(id);

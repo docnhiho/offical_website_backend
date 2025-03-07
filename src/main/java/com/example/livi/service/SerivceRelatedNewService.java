@@ -16,6 +16,10 @@ public class SerivceRelatedNewService {
 	public List<SerivceRelatedNew> getAllNews() {
 		return serivceRelatedNewRepository.findAll();
 	}
+	
+	public List<SerivceRelatedNew> getAllNewsByIdAndLang(int id, String lang) {
+		return serivceRelatedNewRepository.findByServiceListing_IdAndServiceListing_Lang(id, lang);
+	}
 
 	public SerivceRelatedNew getNewById(int id) {
 		return serivceRelatedNewRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

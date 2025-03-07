@@ -25,6 +25,10 @@ public class ServiceIntrodictionService {
 		return serviceIntrodictionRepository.findAll();
 	}
 	
+	public List<ServiceIntroduction> getServiceIntroductionsByIdAndLang(int id, String lang){
+		return serviceIntrodictionRepository.findByServiceListing_IdAndServiceListing_Lang(id, lang);
+	}
+	
 	public ServiceIntroduction getServiceIntroductionById(int id) {
 		return serviceIntrodictionRepository.findById(id).orElseThrow(() -> new RuntimeException("ServiceIntroduction not found"));
 	}

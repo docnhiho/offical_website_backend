@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.livi.model.SerivceRelatedNew;
@@ -24,6 +25,11 @@ public class SerivceRelatedNewController {
 	@GetMapping("")
 	public List<SerivceRelatedNew> getAllNews() {
 		return serivceRelatedNewService.getAllNews();
+	}
+	
+	@GetMapping("search")
+	public List<SerivceRelatedNew> getAllNewsByIdAndLang(@RequestParam int id, @RequestParam String lang) {
+		return serivceRelatedNewService.getAllNewsByIdAndLang(id, lang);
 	}
 	
 	@GetMapping("{id}")

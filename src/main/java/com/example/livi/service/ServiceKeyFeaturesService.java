@@ -21,6 +21,10 @@ public class ServiceKeyFeaturesService {
 	public List<ServiceKeyFeatures> getServiceKeyFeatures() {
 		return serviceKeyFeaturesRepository.findAll();
 	}
+	
+	public List<ServiceKeyFeatures> getServiceKeyFeaturesByIdAndLang(int id, String lang) {
+		return serviceKeyFeaturesRepository.findByServiceListing_IdAndServiceListing_Lang(id, lang);
+	}
 
 	public ServiceKeyFeatures getServiceKeyFeaturesById(int id) {
 		return serviceKeyFeaturesRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

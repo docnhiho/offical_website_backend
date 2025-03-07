@@ -17,6 +17,10 @@ public class TechRelateNewService {
 		return techRelateNewRepository.findAll();
 	}
 
+	public List<TechRelateNew> getAllNewsByIdAndLang(int id, String lang) {
+		return techRelateNewRepository.findByTechListing_IdAndTechListing_Lang(id, lang);
+	}
+	
 	public TechRelateNew getNewById(int id) {
 		return techRelateNewRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

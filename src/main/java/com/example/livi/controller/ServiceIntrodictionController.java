@@ -34,6 +34,11 @@ public class ServiceIntrodictionController {
 		return serviceIntrodictionService.getServiceIntroductions();
 	}
 
+	@GetMapping("search")
+	public List<ServiceIntroduction> getServiceIntroductionsByIdAndLang(@RequestParam int id, @RequestParam String lang) {
+		return serviceIntrodictionService.getServiceIntroductionsByIdAndLang(id, lang);
+	}
+	
 	@GetMapping("/{id}")
 	public ServiceIntroduction getServiceIntroductionById(@PathVariable int id) {
 		return serviceIntrodictionService.getServiceIntroductionById(id);
