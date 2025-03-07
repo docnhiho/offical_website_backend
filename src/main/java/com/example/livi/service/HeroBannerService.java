@@ -31,6 +31,14 @@ public class HeroBannerService {
 	public List<HeroBanner> getAllBannerByLang(String lang) {
 		return heroBannerRepository.findByLang(lang);
 	}
+	
+	public List<HeroBanner> getAllBannerByTechIdAndLang(int techId, String lang) {
+		return heroBannerRepository.findByTechListing_IdAndTechListing_Lang(techId, lang);
+	}
+	
+	public List<HeroBanner> getAllBannerByServiceIdAndLang(int serviceid, String lang) {
+		return heroBannerRepository.findByServiceListing_IdAndServiceListing_Lang(serviceid, lang);
+	}
 	public List<HeroBanner> getAllBannerByLangAndPageId( int pageId, String lang) {
 		return heroBannerRepository.findBySession_Page_IdAndLang(pageId ,lang);
 	}

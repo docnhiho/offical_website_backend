@@ -42,6 +42,16 @@ public class HeroBannerController {
 	public List<HeroBanner> getAllBannerByLangAndPageId(@RequestParam int pageId, @RequestParam String lang) {
 		return heroBannerService.getAllBannerByLangAndPageId(pageId, lang);
 	}
+	
+	@GetMapping("/searchservice")
+	public List<HeroBanner> getAllBannerByLangAndServiceId(@RequestParam int serviceId, @RequestParam String lang) {
+		return heroBannerService.getAllBannerByTechIdAndLang(serviceId, lang);
+	}
+	
+	@GetMapping("/searchtech")
+	public List<HeroBanner> getAllBannerByLangAndTechId(@RequestParam int techId, @RequestParam String lang) {
+		return heroBannerService.getAllBannerByTechIdAndLang(techId, lang);
+	}
 
 	@GetMapping("/{id}")
 	public HeroBanner getBannerById(@PathVariable int id) {
