@@ -13,13 +13,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.TechKeyCapability;
 import com.example.livi.model.TechListing;
 import com.example.livi.service.TechKeyCapabilityService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
@@ -34,6 +32,15 @@ public class TechKeyCapabilityController {
 		return techKeyCapabilityService.getTechKeyCapabilities();
 	}
 	
+	@GetMapping("search/{id}")
+	public List<TechKeyCapability> getTechKeyCapabilitiesByTechId(@PathVariable int id){
+		return techKeyCapabilityService.getTechKeyCapabilitiesByTechId(id);
+	}
+	
+	@GetMapping("search")
+	public List<TechKeyCapability> getTechKeyCapabilitiesByTechIdAndLang(@RequestParam int id, @RequestParam String lang){
+		return techKeyCapabilityService.getTechKeyCapabilitiesByTechIdAndLang(id, lang);
+	}
 	@GetMapping("/{id}")
 	public TechKeyCapability getTechKeyCapabilityById(@PathVariable int id) {
 		return techKeyCapabilityService.getTechKeyCapabilityById(id);

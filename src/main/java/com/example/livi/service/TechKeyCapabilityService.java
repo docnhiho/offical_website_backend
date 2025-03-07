@@ -7,7 +7,6 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.livi.model.AboutLiviLife;
 import com.example.livi.model.Section;
 import com.example.livi.model.TechKeyCapability;
 import com.example.livi.repository.SectionRepository;
@@ -23,6 +22,14 @@ public class TechKeyCapabilityService {
 	
 	public List<TechKeyCapability> getTechKeyCapabilities(){
 		return techKeyCapabilityRepository.findAll();
+	}
+	
+	public List<TechKeyCapability> getTechKeyCapabilitiesByTechId(int id){
+		return techKeyCapabilityRepository.findByTechListing_Id(id);
+	}
+	
+	public List<TechKeyCapability> getTechKeyCapabilitiesByTechIdAndLang(int id, String lang){
+		return techKeyCapabilityRepository.findByTechListing_IdAndTechListing_Lang(id, lang);
 	}
 	
 	public TechKeyCapability getTechKeyCapabilityById(int id) {
