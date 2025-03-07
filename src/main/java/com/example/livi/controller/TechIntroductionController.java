@@ -33,6 +33,11 @@ public class TechIntroductionController {
 		return techIntroductionService.getTechIntroductions();
 	}
 
+	@GetMapping("search/{id}")
+	public List<TechIntroduction> getTechIntroductionsbyTechId(@PathVariable int id) {
+		return techIntroductionService.getTechIntroductionsByTechId(id);
+	}
+	
 	@GetMapping("/{id}")
 	public TechIntroduction gettTechIntroductionById(@PathVariable int id) {
 		return techIntroductionService.gettTechIntroductionById(id);

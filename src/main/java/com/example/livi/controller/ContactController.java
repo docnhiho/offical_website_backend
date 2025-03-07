@@ -27,7 +27,7 @@ public class ContactController {
 		return contactService.getContacts();
 	}
 	@GetMapping("lang/{lang}")
-	public List<Contact> getAllSessionsByLang(String lang) {
+	public List<Contact> getAllSessionsByLang(@PathVariable String lang) {
 		return contactService.getContactsByLang(lang);
 	}
 	

@@ -24,6 +24,10 @@ public class TechInfoSerivce {
 	public List<TechInfo> getAllInfosById(int id) {
 		return techInfoRepository.findByTechListing_Id(id);
 	}
+	
+	public List<TechInfo> getAllInfosByIdAndLang(int id, String lang) {
+		return techInfoRepository.findByTechListing_IdAndTechListing_Lang(id, lang);
+	}
 
 	public TechInfo getInfoById(int id) {
 		return techInfoRepository.findById(id).orElseThrow(() -> new RuntimeException("BANNER not found"));

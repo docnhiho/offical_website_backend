@@ -22,9 +22,14 @@ public class TechIntroductionService {
 		return techIntroductionRepository.findAll();
 	}
 	
+	public List<TechIntroduction> getTechIntroductionsByTechId(int id){
+		return techIntroductionRepository.findByTechListing_Id(id);
+	}
+	
 	public TechIntroduction gettTechIntroductionById(int id) {
-		return techIntroductionRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
+	    System.out.println("Looking for TechIntroduction with id = " + id);
 
+		return techIntroductionRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}
 	
 	public TechIntroduction addTechIntroduction(TechIntroduction techIntroduction, int sessionId, byte[] fileBytes) {

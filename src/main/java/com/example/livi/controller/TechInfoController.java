@@ -29,9 +29,15 @@ public class TechInfoController {
 	public List<TechInfo> getallInfos() {
 		return techInfoSerivce.getAllInfos();
 	}
+	
 	@GetMapping("search/{id}")
 	public List<TechInfo> getallInfosById(@PathVariable int id) {
 		return techInfoSerivce.getAllInfosByTechId(id);
+	}
+	
+	@GetMapping("search")
+	public List<TechInfo> getallInfosByIdAndLang(@RequestParam int id, @RequestParam String lang) {
+		return techInfoSerivce.getAllInfosByIdAndLang(id, lang);
 	}
 	
 	@GetMapping("/{id}")

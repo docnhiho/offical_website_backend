@@ -17,14 +17,13 @@ public class TechIntroduction {
 	private int id;
 	
 	@ManyToOne
-	@JoinColumn(name = "Section_ID", nullable = false)
+	@JoinColumn(name = "Section_ID", nullable = true)
 	private Section session;
 	
 	@ManyToOne
 	@JoinColumn(name = "Technology_ID", nullable = false)
 	private TechListing techListing;
 	
-
 	
 	@Column(name = "Icon_Display")
 	private String icon;
