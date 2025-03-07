@@ -20,6 +20,10 @@ public class ServiceInfoService {
 	public List<ServiceInfo> getAllInfos() {
 		return serviceRepository.findAll();
 	}
+	
+	public List<ServiceInfo> getAllInfosByServiceId(int id) {
+		return serviceRepository.findByServiceListing_Id(id);
+	}
 
 	public ServiceInfo getInfoById(int id) {
 		return serviceRepository.findById(id).orElseThrow(() -> new RuntimeException("BANNER not found"));

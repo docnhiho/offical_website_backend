@@ -16,6 +16,10 @@ public class ServiceBrandService {
 	public List<ServiceBrand> getAllBrands() {
 		return serviceBrandRepository.findAll();
 	}
+	
+	public List<ServiceBrand> getAllBrandsById(int id) {
+		return serviceBrandRepository.findByServiceListing_Id(id);
+	}
 
 	public ServiceBrand getBrandById(int id) {
 		return serviceBrandRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

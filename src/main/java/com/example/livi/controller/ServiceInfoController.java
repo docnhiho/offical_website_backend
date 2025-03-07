@@ -31,6 +31,10 @@ public class ServiceInfoController {
 		return serviceInfoService.getAllInfos();
 	}
 	
+	@GetMapping("search/{id}")
+	public List<ServiceInfo> getallInfosById(@PathVariable int id) {
+		return serviceInfoService.getAllInfosByServiceId(id);
+	}
 	@GetMapping("/{id}")
 	public ServiceInfo getInfobyId(@PathVariable int id) {
 		return serviceInfoService.getInfoById(id);

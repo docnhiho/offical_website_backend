@@ -25,6 +25,11 @@ public class ServiceBrandController {
 		return serviceBrandService.getAllBrands();
 	}
 	
+	@GetMapping("search/{id}")
+	public List<ServiceBrand> getAllBrandsById(@PathVariable int id) {
+		return serviceBrandService.getAllBrandsById(id);
+	}
+	
 	@GetMapping("{id}")
 	public ServiceBrand getBrandById(@PathVariable int id) {
 		return serviceBrandService.getBrandById(id);
