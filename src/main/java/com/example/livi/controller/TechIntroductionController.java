@@ -38,6 +38,11 @@ public class TechIntroductionController {
 		return techIntroductionService.getTechIntroductionsByTechId(id);
 	}
 	
+	@GetMapping("search")
+	public List<TechIntroduction> getTechIntroductionsbyTechIdAndLang(@RequestParam int id, @RequestParam String lang) {
+		return techIntroductionService.getTechIntroductionsByTechIdAndLang(id, lang);
+	}
+	
 	@GetMapping("/{id}")
 	public TechIntroduction gettTechIntroductionById(@PathVariable int id) {
 		return techIntroductionService.gettTechIntroductionById(id);

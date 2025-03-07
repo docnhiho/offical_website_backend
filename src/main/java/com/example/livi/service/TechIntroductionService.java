@@ -25,6 +25,9 @@ public class TechIntroductionService {
 	public List<TechIntroduction> getTechIntroductionsByTechId(int id){
 		return techIntroductionRepository.findByTechListing_Id(id);
 	}
+	public List<TechIntroduction> getTechIntroductionsByTechIdAndLang(int id, String lang){
+		return techIntroductionRepository.findByTechListing_IdAndTechListing_Lang(id, lang);
+	}
 	
 	public TechIntroduction gettTechIntroductionById(int id) {
 	    System.out.println("Looking for TechIntroduction with id = " + id);
