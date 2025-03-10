@@ -1,16 +1,16 @@
 package com.example.livi.service;
 
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.livi.model.Section;
-import com.example.livi.model.ServiceListing;
 import com.example.livi.model.TechListing;
-import com.example.livi.repository.SectionRepository;
 import com.example.livi.repository.TechListingRepository;
 
 @Service
@@ -19,11 +19,23 @@ public class TechListingService {
 	@Autowired
 	private TechListingRepository techListingRepository;
 	@Autowired
-	private SectionRepository sessionRepository;
 
 	public List<TechListing> geTechListing() {
 		return techListingRepository.findAll();
 	}
+	
+    public List<Map<String, Object>> getTechListingFillter(String lang) {
+        List<Object[]> rawData = techListingRepository.findAllTechListingFilter(lang);
+
+        return rawData.stream().map(row -> {
+            Map<String, Object> map = new HashMap<>();
+            map.put("name", row[0]);
+            map.put("description", row[1]);
+            map.put("lang", row[2]);
+            return map;
+        }).collect(Collectors.toList());
+    }
+    
 
 	public TechListing geTechListingById(int id) {
 		return techListingRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
@@ -42,35 +54,6 @@ public class TechListingService {
 	public List<TechListing> getTechListingsByLang(String lang){
 		return techListingRepository.findByLang(lang);
 	}
-//	public TechListing updateTechListing(int id, TechListing techListing) {
-//		TechListing techListing2 = geTechListingById(id);
-//
-//		if (techListing.getTechnologyName() != null) {
-//			techListing2.setTechnologyName(techListing.getTechnologyName());
-//		}
-//
-//		if (techListing.getLink() != null) {
-//			techListing2.setLink(techListing.getLink());
-//		}
-//
-//		if (techListing.getMetaDescription() != null) {
-//			techListing2.setMetaDescription(techListing.getMetaDescription());
-//		}
-//
-//		if (techListing.getCreatedBy() != null) {
-//			techListing2.setCreatedBy(techListing.getCreatedBy());
-//		}
-//		if (techListing.getCreatedDate() != null) {
-//			techListing2.setCreatedDate(techListing.getCreatedDate());
-//		}
-//		if (techListing.getLang() != null) {
-//			techListing2.setLang(techListing.getLang());
-//		}
-//		if (techListing.getTechnologyCategory() != null) {
-//			techListing2.setTechnologyCategory(techListing.getTechnologyCategory());
-//		}
-//		return techListingRepository.save(techListing2);
-//	}
 	
 	public TechListing updateTechListing(int id, TechListing techListing, byte[] fileBytes) {
 		String base64Image = fileBytes != null && fileBytes.length > 0 ? Base64.getEncoder().encodeToString(fileBytes)

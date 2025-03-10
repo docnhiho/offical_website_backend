@@ -36,23 +36,6 @@ public class MediaListService {
 
 	}
 
-//	public MediaList updateMediaList(int id, MediaList mediaList) {
-//		MediaList mediaList2 = getMediaListById(id);
-//		if (mediaList.getTitle() != null) {
-//			mediaList2.setTitle(mediaList.getTitle());
-//		}
-//		if (mediaList.getLink() != null) {
-//			mediaList2.setLink(mediaList.getLink());
-//		}
-//		if (mediaList.getMediaType() != null) {
-//			mediaList2.setMediaType(mediaList.getMediaType());
-//		}
-//		if (mediaList.getLang() != null) {
-//			mediaList2.setLang(mediaList.getLang());
-//		}
-//
-//		return mediaListRepository.save(mediaList2);
-//	}
 	
 	public MediaList updateMediaList(int id, MediaList mediaList, byte[] fileBytes) {
 		String base64Image = fileBytes != null && fileBytes.length > 0 ? Base64.getEncoder().encodeToString(fileBytes)
@@ -90,6 +73,13 @@ public class MediaListService {
 			if (mediaList.getSuggVideo() != null) {
 				existingEntity.setSuggVideo(mediaList.getSuggVideo());
 			}
+			
+		    if (mediaList.getDropDownMenu() != null && mediaList.getDropDownMenu().trim().isEmpty()) {
+		    	existingEntity.setDropDownMenu(null);
+		    } else {
+		    	existingEntity.setDropDownMenu(mediaList.getDropDownMenu());
+		    }
+		    
 			if (base64Image != null && !base64Image.equals(existingEntity.getImage())) {
 				existingEntity.setImage(base64Image);
 			}

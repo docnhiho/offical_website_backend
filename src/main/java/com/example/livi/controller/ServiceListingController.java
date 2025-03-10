@@ -3,6 +3,7 @@ package com.example.livi.controller;
 import java.io.IOException;
 import java.sql.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -11,13 +12,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.CTABanner;
 import com.example.livi.model.ServiceCategory;
 import com.example.livi.model.ServiceListing;
 import com.example.livi.service.ServiceListingService;
@@ -32,6 +31,11 @@ public class ServiceListingController {
 	@GetMapping("")
 	public List<ServiceListing> getServiceListing(){
 		return serviceListingService.getServiceListing();
+	}
+	
+	@GetMapping("/fillterheader")
+	public List<Map<String, Object>> getServiceListingFiller(@RequestParam String lang){
+		return serviceListingService.getServiceListingFillter(lang);
 	}
 	
 	@GetMapping("/{id}")
@@ -49,19 +53,6 @@ public class ServiceListingController {
 		return serviceListingService.getServiceByLang(lang);
 	}
 	
-//	@PostMapping("/{sessionId}")
-//	public ServiceListing addServiceListing(@RequestBody ServiceListing serviceListing, @PathVariable int sessionId) {
-//		//TODO: process POST request
-//		
-//		return serviceListingService.addServiceListing(serviceListing, sessionId);
-//	}
-	
-//	@PutMapping("/{id}")
-//	public ServiceListing updateServiceListing(@PathVariable int id, @RequestBody ServiceListing serviceListing) {
-//		//TODO: process PUT request
-//		
-//		return serviceListingService.updatetServiceListing(id, serviceListing);
-//	}
 	
 	@PostMapping("")
 	public ResponseEntity<?> add(@RequestParam(value = "thumbnail", required = false) MultipartFile thumbnail, 

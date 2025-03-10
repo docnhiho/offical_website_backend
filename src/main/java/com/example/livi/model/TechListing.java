@@ -17,11 +17,6 @@ public class TechListing {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
-//	
-//	@ManyToOne
-//	@JoinColumn(name = "Section_ID", nullable = false)
-//	private Section session;
-
 	@ManyToOne
 	@JoinColumn(name = "TechnologyCategory_ID", nullable = false)
 	private TechnologyCategory technologyCategory;

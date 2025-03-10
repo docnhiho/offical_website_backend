@@ -1,29 +1,39 @@
 package com.example.livi.service;
 
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.livi.model.ServiceListing;
-import com.example.livi.model.CTABanner;
-import com.example.livi.model.Section;
 import com.example.livi.repository.ServiceListingRepository;
-import com.example.livi.repository.SectionRepository;
 
 @Service
 public class ServiceListingService {
 
 	@Autowired
 	private ServiceListingRepository serviceListingRepository;
-	@Autowired
-	private SectionRepository sessionRepository;
 
 	public List<ServiceListing> getServiceListing() {
 		return serviceListingRepository.findAll();
 	}
+	
+    public List<Map<String, Object>> getServiceListingFillter(String lang) {
+        List<Object[]> rawData = serviceListingRepository.findAllServiceListingFilter(lang);
+
+        return rawData.stream().map(row -> {
+            Map<String, Object> map = new HashMap<>();
+            map.put("name", row[0]);
+            map.put("description", row[1]);
+            map.put("lang", row[2]);
+            return map;
+        }).collect(Collectors.toList());
+    }
 
 	public ServiceListing getServiceListingById(int id) {
 		return serviceListingRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

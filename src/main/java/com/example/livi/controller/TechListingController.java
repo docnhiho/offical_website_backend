@@ -3,6 +3,7 @@ package com.example.livi.controller;
 import java.io.IOException;
 import java.sql.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -14,15 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.example.livi.model.ServiceCategory;
-import com.example.livi.model.ServiceListing;
 import com.example.livi.model.TechListing;
 import com.example.livi.model.TechnologyCategory;
-import com.example.livi.repository.TechListingRepository;
 import com.example.livi.service.TechListingService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
@@ -35,6 +32,11 @@ public class TechListingController {
 	@GetMapping("")
 	public List<TechListing> geTechListings() {
 		return techListingService.geTechListing();
+	}
+	
+	@GetMapping("/fillterheader")
+	public List<Map<String, Object>> getTechListingFillter(@RequestParam String lang){
+		return techListingService.getTechListingFillter(lang);
 	}
 	
 	@GetMapping("/{id}")
@@ -51,17 +53,6 @@ public class TechListingController {
 		return techListingService.getTechListingsByLang(lang);
 	}
 	
-//	@PostMapping("/{sessionId}")
-//	public TechListing addTechListing(@RequestBody TechListing techListing, @PathVariable int sessionId) {
-//		return techListingService.addListing(techListing, sessionId);
-//	}
-//	
-//	@PutMapping("/{id}")
-//	public TechListing techListing(@PathVariable int id, @RequestBody TechListing techListing) {
-//		//TODO: process PUT request
-//		
-//		return techListingService.updateTechListing(id, techListing);
-//	}
 	@PostMapping("")
 	public ResponseEntity<?> add(
 			@RequestParam(value = "thumbnail", required = false) MultipartFile thumbnail, 

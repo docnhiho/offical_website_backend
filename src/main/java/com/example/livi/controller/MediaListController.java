@@ -22,31 +22,30 @@ public class MediaListController {
 	public List<MediaList> getAllSessions() {
 		return mediaListService.getMediaLists();
 	}
-	
+
 	@GetMapping("/lang/{lang}")
 	public List<MediaList> getAllSessionsByLang(@PathVariable String lang) {
 		return mediaListService.getMediaListsByLang(lang);
 	}
+
 	@GetMapping("{id}")
 	public MediaList getSessionById(@PathVariable int id) {
 		return mediaListService.getMediaListById(id);
 	}
-	
-	
+
 	@PostMapping("")
-	public ResponseEntity<?> add(
-			@RequestParam(value =  "image", required = false) MultipartFile image, 
-			@RequestParam(value = "lang", required = false) String lang,	
-			@RequestParam(value = "title", required = false) String title,	
+	public ResponseEntity<?> add(@RequestParam(value = "image", required = false) MultipartFile image,
+			@RequestParam(value = "lang", required = false) String lang,
+			@RequestParam(value = "title", required = false) String title,
 			@RequestParam(value = "link", required = false) String link,
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "description", required = false) String description,
-			@RequestParam(value = "date", required = false) Date date,	
-			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,	
-			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,	
-			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,	
-			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id)
-			throws IOException {
+			@RequestParam(value = "date", required = false) Date date,
+			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,
+			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,
+			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,
+			@RequestParam(value = "dropDownMenu", required = false) String dropDownMenu,
+			@RequestParam(value = "MediaType_Id", required = false) MediaType MediaType_Id) throws IOException {
 		try {
 			byte[] fileBytes = image.getBytes();
 			MediaList mediaList = new MediaList();
@@ -60,6 +59,7 @@ public class MediaListController {
 			mediaList.setSuggBlog(suggBlog);
 			mediaList.setHotSearch(hotSearch);
 			mediaList.setSuggVideo(suggVideo);
+			mediaList.setDropDownMenu(dropDownMenu);
 			MediaList savedEntity = mediaListService.addMediaList(mediaList, fileBytes);
 
 			return ResponseEntity.ok(savedEntity);
@@ -67,26 +67,29 @@ public class MediaListController {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}
 	}
-	
+
 	@PutMapping("/{id}")
-	public ResponseEntity<?> update(
-			@RequestParam(value =  "image", required = false) MultipartFile image, 
-			@RequestParam(value = "lang", required = false) String lang,	
-			@RequestParam(value = "title", required = false) String title,	
+	public ResponseEntity<?> update(@RequestParam(value = "image", required = false) MultipartFile image,
+			@RequestParam(value = "lang", required = false) String lang,
+			@RequestParam(value = "title", required = false) String title,
 			@RequestParam(value = "link", required = false) String link,
 			@RequestParam(value = "headline", required = false) String headline,
 			@RequestParam(value = "description", required = false) String description,
-			@RequestParam(value = "date", required = false) Date date,	
-			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,	
-			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,	
-			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,	
-			@RequestParam(value =  "MediaType_Id", required = false) MediaType MediaType_Id,
-			@PathVariable int id) throws IOException {
+			@RequestParam(value = "date", required = false) Date date,
+			@RequestParam(value = "suggBlog", required = false) Boolean suggBlog,
+			@RequestParam(value = "hotSearch", required = false) Boolean hotSearch,
+			@RequestParam(value = "suggVideo", required = false) Boolean suggVideo,
+			@RequestParam(value = "dropDownMenu", required = false) String dropDownMenu,
+			@RequestParam(value = "MediaType_Id", required = false) MediaType MediaType_Id, @PathVariable int id)
+			throws IOException {
 		try {
 			byte[] fileBytes = null;
 			if (image != null) {
 				fileBytes = image.getBytes();
 			}
+//			if ("###NULL###".equals(dropDownMenu) || dropDownMenu.trim().isEmpty()) {
+//				dropDownMenu = null;
+//			}
 			MediaList mediaList = new MediaList();
 			mediaList.setTitle(title);
 			mediaList.setLang(lang);
@@ -98,6 +101,8 @@ public class MediaListController {
 			mediaList.setSuggBlog(suggBlog);
 			mediaList.setHotSearch(hotSearch);
 			mediaList.setSuggVideo(suggVideo);
+			mediaList.setDropDownMenu(dropDownMenu);
+
 			MediaList updatedEntity = mediaListService.updateMediaList(id, mediaList, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);
@@ -105,6 +110,7 @@ public class MediaListController {
 			return ResponseEntity.badRequest().body(e.getMessage());
 		}
 	}
+
 	@DeleteMapping("/{id}")
 	public void deleteMediaList(@PathVariable int id) {
 		mediaListService.deleteMediaList(id);

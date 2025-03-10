@@ -56,9 +56,13 @@ public class MediaList {
 	@Column(name = "HotSearch")
 	private Boolean hotSearch;
 
+	@Column(name = "Dropdown_Menu")
+	private String dropDownMenu;
+
+
 	public MediaList(int id, Section session, MediaType mediaType, String title, String link, Boolean suggVideo,
 			String lang, String image, Date date, String headline, String description, Boolean suggBlog,
-			Boolean hotSearch) {
+			Boolean hotSearch, String dropDownMenu) {
 		super();
 		this.id = id;
 		this.session = session;
@@ -73,7 +77,19 @@ public class MediaList {
 		this.description = description;
 		this.suggBlog = suggBlog;
 		this.hotSearch = hotSearch;
+		this.dropDownMenu = dropDownMenu;
 	}
+	
+
+	public String getDropDownMenu() {
+		return dropDownMenu;
+	}
+
+
+	public void setDropDownMenu(String dropDownMenu) {
+		this.dropDownMenu = dropDownMenu;
+	}
+
 
 	public Boolean getSuggVideo() {
 		return suggVideo;
