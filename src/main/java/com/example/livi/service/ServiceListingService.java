@@ -33,6 +33,8 @@ public class ServiceListingService {
             map.put("lang", row[2]);
             map.put("id", row[3]);
             map.put("link", row[4]);
+            map.put("serviceId", row[5]);
+
             return map;
         }).collect(Collectors.toList());
     }

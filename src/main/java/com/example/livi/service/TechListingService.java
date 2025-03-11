@@ -34,6 +34,7 @@ public class TechListingService {
             map.put("lang", row[2]);
             map.put("id", row[3]);
             map.put("link", row[4]);
+            map.put("techId", row[5]);
             return map;
         }).collect(Collectors.toList());
     }
