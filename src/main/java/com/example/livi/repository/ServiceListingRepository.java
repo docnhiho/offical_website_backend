@@ -14,6 +14,6 @@ public interface ServiceListingRepository extends JpaRepository<ServiceListing, 
 	List<ServiceListing> findByServiceCategory_Id(int id);
 	List<ServiceListing> findByLang(String lang);
 	
-    @Query("SELECT name, description,lang FROM ServiceListing where lang = :lang")
+    @Query("SELECT name, description,lang, id, link FROM ServiceListing where lang = :lang")
     List<Object[]> findAllServiceListingFilter(@Param("lang") String lang);
 }
