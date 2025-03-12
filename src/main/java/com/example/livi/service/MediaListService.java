@@ -1,7 +1,10 @@
 package com.example.livi.service;
 
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +28,26 @@ public class MediaListService {
 		return mediaListRepository.findByLang(lang);
 	}
 
+	public List<Map<String, Object>> searchMedia(String title, int typeId, String lang) {
+	    List<Object[]> results = mediaListRepository.searchMedia(title, typeId, lang);
+
+	    List<Map<String, Object>> mediaList = new ArrayList<>();
+	    for (Object[] row : results) {
+	        Map<String, Object> media = new HashMap<>();
+	        media.put("id", row[0]);
+	        media.put("mediaType.id", row[1]);
+	        media.put("title", row[2]);
+	        media.put("link", row[3]);
+	        media.put("image", row[4]);
+	        media.put("date", row[5]);
+	        media.put("description", row[6]);
+	        media.put("lang", row[7]);
+	        media.put("mediaType.name", row[8]);
+	        mediaList.add(media);
+	    }
+	    return mediaList;
+	}
+	
 	public MediaList getMediaListById(int id) {
 		return mediaListRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

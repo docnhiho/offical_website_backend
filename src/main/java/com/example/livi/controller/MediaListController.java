@@ -3,6 +3,8 @@ package com.example.livi.controller;
 import java.io.IOException;
 import java.sql.Date;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +30,15 @@ public class MediaListController {
 		return mediaListService.getMediaListsByLang(lang);
 	}
 
+	@GetMapping("/search")
+	public List<Map<String, Object>> searchMedia(
+	        @RequestParam(required = false) String title,
+	        @RequestParam(required = false) int typeId,
+	        @RequestParam(required = false) String lang) {
+	    return mediaListService.searchMedia(title, typeId, lang);
+	}
+
+	
 	@GetMapping("{id}")
 	public MediaList getSessionById(@PathVariable int id) {
 		return mediaListService.getMediaListById(id);
