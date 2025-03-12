@@ -43,6 +43,7 @@ public class MediaListService {
 	        media.put("description", row[6]);
 	        media.put("lang", row[7]);
 	        media.put("mediaType.name", row[8]);
+	        media.put("mediaType.type", row[9]);
 	        mediaList.add(media);
 	    }
 	    return mediaList;
