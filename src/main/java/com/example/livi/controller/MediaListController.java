@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -33,9 +34,9 @@ public class MediaListController {
 	@GetMapping("/search")
 	public List<Map<String, Object>> searchMedia(
 	        @RequestParam(required = false) String title,
-	        @RequestParam(required = false) int typeId,
+	        @RequestParam(required = false) Optional<Integer> typeId,
 	        @RequestParam(required = false) String lang) {
-	    return mediaListService.searchMedia(title, typeId, lang);
+	    return mediaListService.searchMedia(title, typeId.orElse(null), lang);
 	}
 
 	

@@ -14,11 +14,11 @@ public interface MediaListRepository extends JpaRepository<MediaList, Integer> {
 	
     @Query("SELECT id, mediaType.id, title, link, image, date, description, lang, mediaType.name FROM MediaList m WHERE " +
             "(:title IS NULL OR m.title LIKE CONCAT('%', :title, '%')) " +
-            "AND (:typeId IS NULL OR m.mediaType.id = :typeId) " +
+            "AND (:typeId IS NULL OR m.mediaType.id = :typeId OR m.mediaType IS NULL) " +
             "AND (:lang IS NULL OR m.lang = :lang)")
     List<Object[]> searchMedia(
             @Param("title") String title,
-            @Param("typeId") int typeId,
+            @Param("typeId") Integer typeId,
             @Param("lang") String lang
     );
 }

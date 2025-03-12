@@ -28,7 +28,7 @@ public class MediaListService {
 		return mediaListRepository.findByLang(lang);
 	}
 
-	public List<Map<String, Object>> searchMedia(String title, int typeId, String lang) {
+	public List<Map<String, Object>> searchMedia(String title, Integer typeId, String lang) {
 	    List<Object[]> results = mediaListRepository.searchMedia(title, typeId, lang);
 
 	    List<Map<String, Object>> mediaList = new ArrayList<>();

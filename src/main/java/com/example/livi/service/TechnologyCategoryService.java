@@ -29,19 +29,19 @@ public class TechnologyCategoryService {
 	public TechnologyCategory updateTechnologyCategory(int id, TechnologyCategory technologyCategory) {
 		TechnologyCategory technologyCategory2 = getTechnologyCategorybyId(id);
 		if(technologyCategory.getName() != null) {
-			technologyCategory.setName(technologyCategory.getName());
+			technologyCategory2.setName(technologyCategory.getName());
 		}
 		if(technologyCategory.getNote() != null) {
-			technologyCategory.setNote(technologyCategory.getNote());
+			technologyCategory2.setNote(technologyCategory.getNote());
 		}
 		if(technologyCategory.getCreateBy() != null) {
-			technologyCategory.setCreateBy(technologyCategory.getCreateBy());
+			technologyCategory2.setCreateBy(technologyCategory.getCreateBy());
 		}
 		if(technologyCategory.getCreateDate() != null) {
-			technologyCategory.setCreateDate(technologyCategory.getCreateDate());
+			technologyCategory2.setCreateDate(technologyCategory.getCreateDate());
 		}
 		if(technologyCategory.getLang() != null) {
-			technologyCategory.setLang(technologyCategory.getLang());
+			technologyCategory2.setLang(technologyCategory.getLang());
 		}
 		return technologyCategoryRepository.save(technologyCategory2);
 	}
