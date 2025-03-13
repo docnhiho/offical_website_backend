@@ -41,7 +41,7 @@ public class ClientBrandListService {
 				existingEntity.setLang(clientBrandList.getLang());
 			}
 			if (clientBrandList.getClientBrandType() != null) {
-				existingEntity.setClientBrandType(null);
+				existingEntity.setClientBrandType(clientBrandList.getClientBrandType());
 			}
 			if (clientBrandList.getName() != null) {
 				existingEntity.setName(clientBrandList.getName());
