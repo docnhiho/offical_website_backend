@@ -47,7 +47,7 @@ public class ServiceListingController {
 	public List<ServiceListing> getServiceByCategory(@PathVariable int categoryId){
 		return serviceListingService.getServiceByCategory(categoryId);
 	}
-	
+	    
 	@GetMapping("/lang/{lang}")
 	public List<ServiceListing> getServiceByLang(@PathVariable String lang){
 		return serviceListingService.getServiceByLang(lang);
