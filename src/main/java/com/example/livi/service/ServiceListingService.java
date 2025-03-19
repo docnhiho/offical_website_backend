@@ -114,6 +114,9 @@ public class ServiceListingService {
 			if (serviceListing.getLang() != null) {
 				existingEntity.setLang(serviceListing.getLang());
 			}
+			if (serviceListing.getServiceNote() != null) {
+				existingEntity.setServiceNote(serviceListing.getServiceNote());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getThumbnail())) {
 				existingEntity.setThumbnail(base64Image);
 			}

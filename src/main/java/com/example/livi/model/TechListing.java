@@ -45,13 +45,16 @@ public class TechListing {
 	@Column(name = "Menu")
 	private String menu;
 	
+	@Column(name = "Tech_Note")
+	private String techNote;
+	
 	public TechListing() {
 		super();
 	}
 
 	public TechListing(int id,  TechnologyCategory technologyCategory, String technologyName,
 			String link, String metaDescription, String createdBy, Date createdDate, String lang, String thumbnail,
-			String menu) {
+			String menu, String techNote) {
 		super();
 		this.id = id;
 		this.technologyCategory = technologyCategory;
@@ -63,6 +66,16 @@ public class TechListing {
 		this.lang = lang;
 		this.thumbnail = thumbnail;
 		this.menu = menu;
+		this.techNote = techNote;
+	}
+	
+
+	public String getTechNote() {
+		return techNote;
+	}
+
+	public void setTechNote(String techNote) {
+		this.techNote = techNote;
 	}
 
 	public String getThumbnail() {

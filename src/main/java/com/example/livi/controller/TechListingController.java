@@ -63,6 +63,7 @@ public class TechListingController {
 			@RequestParam(value = "createBy", required = false) String createBy,
 			@RequestParam(value = "createDate", required = false) Date createDate,
 			@RequestParam(value = "menu", required = false) String menu,
+			@RequestParam(value = "techNote", required = false) String techNote,
 			@RequestParam(value = "TechCategory_ID", required = false) TechnologyCategory TechCategory_ID)
 			throws IOException {
 		try {
@@ -76,6 +77,7 @@ public class TechListingController {
 			techListing.setCreatedDate(createDate);
 			techListing.setMenu(menu);
 			techListing.setTechnologyCategory(TechCategory_ID);
+			techListing.setTechNote(techNote);
 			TechListing savedEntity = techListingService.addListing(techListing, fileBytes);
 			return ResponseEntity.ok(savedEntity);
 		} catch (IllegalArgumentException e) {
@@ -92,6 +94,7 @@ public class TechListingController {
 			@RequestParam(value = "createBy", required = false) String createBy,
 			@RequestParam(value = "createDate", required = false) Date createDate,
 			@RequestParam(value = "menu", required = false) String menu,
+			@RequestParam(value = "techNote", required = false) String techNote,
 			@RequestParam(value = "TechCategory_ID", required = false) TechnologyCategory TechCategory_ID,
 			@PathVariable int id) throws IOException {
 		try {
@@ -108,6 +111,7 @@ public class TechListingController {
 			techListing.setCreatedDate(createDate);
 			techListing.setMenu(menu);
 			techListing.setTechnologyCategory(TechCategory_ID);
+			techListing.setTechNote(techNote);
 			TechListing updatedEntity = techListingService.updateTechListing(id, techListing, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);

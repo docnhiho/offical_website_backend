@@ -86,7 +86,9 @@ public class TechListingService {
 				existingEntity.setLang(techListing.getLang());
 			}
 			
-
+			if (techListing.getTechNote() != null) {
+				existingEntity.setTechNote(techListing.getTechNote());
+			}
 			if (base64Image != null && !base64Image.equals(existingEntity.getThumbnail())) {
 				existingEntity.setThumbnail(base64Image);
 			}

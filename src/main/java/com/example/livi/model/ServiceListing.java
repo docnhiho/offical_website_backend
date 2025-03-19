@@ -49,12 +49,16 @@ public class ServiceListing {
 	
 	@Column(name = "Menu")
 	private String menu;
+	
+	@Column(name = "Service_Note")
+	private String serviceNote;
 
-	public ServiceListing(int id, ServiceCategory serviceCategory, String name, String link,
-			String description, String createBy, Date createDate, String lang, String thumbnail, String menu) {
+
+
+	public ServiceListing(int id, ServiceCategory serviceCategory, String name, String link, String description,
+			String createBy, Date createDate, String lang, String thumbnail, String menu, String serviceNote) {
 		super();
 		this.id = id;
-//		this.session = session;
 		this.serviceCategory = serviceCategory;
 		this.name = name;
 		this.link = link;
@@ -64,7 +68,19 @@ public class ServiceListing {
 		this.lang = lang;
 		this.thumbnail = thumbnail;
 		this.menu = menu;
+		this.serviceNote = serviceNote;
 	}
+
+	
+	public String getServiceNote() {
+		return serviceNote;
+	}
+
+
+	public void setServiceNote(String serviceNote) {
+		this.serviceNote = serviceNote;
+	}
+
 
 	public String getThumbnail() {
 		return thumbnail;

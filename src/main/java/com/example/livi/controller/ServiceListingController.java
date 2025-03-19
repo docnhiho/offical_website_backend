@@ -63,6 +63,7 @@ public class ServiceListingController {
 			@RequestParam("createBy") String createBy,	
 			@RequestParam("createDate") Date createDate,
 			@RequestParam(value =  "menu", required = false) String menu,	
+			@RequestParam(value =  "serviceNote", required = false) String serviceNote,	
 			@RequestParam("ServiceCategory_ID") ServiceCategory ServiceCategory_ID)
 			throws IOException {
 		try {
@@ -76,6 +77,8 @@ public class ServiceListingController {
 			serviceListing.setCreateDate(createDate);
 			serviceListing.setMenu(menu);
 			serviceListing.setServiceCategory(ServiceCategory_ID);
+			serviceListing.setServiceNote(serviceNote);
+
 			ServiceListing savedEntity = serviceListingService.addServiceListing(serviceListing, fileBytes);
 
 			return ResponseEntity.ok(savedEntity);
@@ -93,6 +96,7 @@ public class ServiceListingController {
 			@RequestParam(value = "createBy", required = false) String createBy,
 			@RequestParam(value = "createDate", required = false) Date createDate,
 			@RequestParam(value = "menu", required = false) String menu,
+			@RequestParam(value =  "serviceNote", required = false) String serviceNote,	
 			@RequestParam(value = "ServiceCategory_ID", required = false) ServiceCategory ServiceCategory_ID,
 			@PathVariable int id) throws IOException {
 		try {
@@ -109,6 +113,8 @@ public class ServiceListingController {
 			serviceListing.setCreateDate(createDate);
 			serviceListing.setMenu(menu);
 			serviceListing.setServiceCategory(ServiceCategory_ID);
+			serviceListing.setServiceNote(serviceNote);
+
 			ServiceListing updatedEntity = serviceListingService.updatetServiceListing(id, serviceListing, fileBytes);
 
 			return ResponseEntity.ok(updatedEntity);
