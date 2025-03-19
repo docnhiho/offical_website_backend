@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.example.livi.model.DocumentBanner;
 import com.example.livi.model.ServiceListing;
@@ -55,22 +56,39 @@ public class DocumentBannerController {
     }
     
     @GetMapping("/download/{id}")
+    public ResponseEntity<String> getDownloadUrl(@PathVariable int id, HttpServletRequest request) {
+        try {
+            DocumentBanner banner = documentBannerService.getDocumentBannerById(id);
+
+            // Lấy domain của server động
+            String serverDomain = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
+
+            // URL đầy đủ của file
+            String fileUrl = serverDomain + "/documentbanner/file/" + id;
+
+            return ResponseEntity.ok(fileUrl);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("File not found");
+        }
+    }
+
+    @GetMapping("/file/{id}")
     public ResponseEntity<byte[]> downloadFile(@PathVariable int id) {
-    	  try {
-    	        DocumentBanner banner = documentBannerService.getDocumentBannerById(id);
-    	        byte[] fileData = documentBannerService.downloadFile(id);
+        try {
+            DocumentBanner banner = documentBannerService.getDocumentBannerById(id);
+            byte[] fileData = documentBannerService.downloadFile(id);
 
-    	        String originalFileName = banner.getAttachement();  
-    	        String fileExtension = getFileExtension(originalFileName);  
-    	        MediaType mediaType = getMediaTypeForFile(fileExtension);  
+            String originalFileName = banner.getAttachement();
+            String fileExtension = getFileExtension(originalFileName);
+            MediaType mediaType = getMediaTypeForFile(fileExtension);
 
-    	        return ResponseEntity.ok()
-    	                .contentType(mediaType)
-    	                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + originalFileName + "\"")
-    	                .body(fileData);
-    	    } catch (Exception e) {
-    	        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-    	    }
+            return ResponseEntity.ok()
+                    .contentType(mediaType)
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + originalFileName + "\"")
+                    .body(fileData);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
     }
     
     private String getFileExtension(String fileName) {
