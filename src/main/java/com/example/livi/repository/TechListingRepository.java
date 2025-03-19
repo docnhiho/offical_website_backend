@@ -16,4 +16,7 @@ public interface TechListingRepository extends JpaRepository<TechListing, Intege
 
     @Query("SELECT technologyName, metaDescription, lang, id, link , technologyCategory.id FROM TechListing where lang = :lang")
     List<Object[]> findAllTechListingFilter(@Param("lang") String lang);
+    
+    @Query("SELECT techNote from TechListing where id = :id")
+    String findTechListingFilter(@Param("id") int id);
 }

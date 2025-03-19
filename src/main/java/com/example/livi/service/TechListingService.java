@@ -39,7 +39,10 @@ public class TechListingService {
         }).collect(Collectors.toList());
     }
     
-
+	public String getTechListingById(int id) {
+		return techListingRepository.findTechListingFilter(id);
+	}
+    
 	public TechListing geTechListingById(int id) {
 		return techListingRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));
 	}

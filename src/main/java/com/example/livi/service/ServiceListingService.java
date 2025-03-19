@@ -38,6 +38,10 @@ public class ServiceListingService {
             return map;
         }).collect(Collectors.toList());
     }
+    
+    public String getServiceNote(int id) {
+    	return serviceListingRepository.findServiceListingFilter(id);
+    }
 
 	public ServiceListing getServiceListingById(int id) {
 		return serviceListingRepository.findById(id).orElseThrow(() -> new RuntimeException("Page not found"));

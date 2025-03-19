@@ -43,6 +43,11 @@ public class ServiceListingController {
 		return serviceListingService.getServiceListingById(id);
 	}
 	
+	@GetMapping("note/{id}")
+	public String getServiceNote(@PathVariable int id) {
+		return serviceListingService.getServiceNote(id);
+	}
+	
 	@GetMapping("/category/{categoryId}")
 	public List<ServiceListing> getServiceByCategory(@PathVariable int categoryId){
 		return serviceListingService.getServiceByCategory(categoryId);

@@ -44,6 +44,11 @@ public class TechListingController {
 		return techListingService.geTechListingById(id);
 	}
 	
+	@GetMapping("note/{id}")
+	public String getTechListingById(@PathVariable int id) {
+		return techListingService.getTechListingById(id);
+	}
+	
 	@GetMapping("/category/{id}")
 	public List<TechListing>getTechListingsByCategory(@PathVariable int id){
 		return techListingService.getTechListingsByCategory(id);
