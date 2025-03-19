@@ -44,6 +44,11 @@ public class MediaListController {
 	public MediaList getSessionById(@PathVariable int id) {
 		return mediaListService.getMediaListById(id);
 	}
+	
+	@GetMapping("/note/{id}")
+	public String getMediaNote(@PathVariable int id) {
+		return mediaListService.getMediaNote(id);
+	}
 
 	@PostMapping("")
 	public ResponseEntity<?> add(@RequestParam(value = "image", required = false) MultipartFile image,

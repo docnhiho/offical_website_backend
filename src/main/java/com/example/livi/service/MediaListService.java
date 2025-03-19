@@ -24,6 +24,10 @@ public class MediaListService {
 		return mediaListRepository.findAll();
 	}
 	
+	public String getMediaNote(int id) {
+		return mediaListRepository.findMediaFilter(id);
+	}
+	
 	public List<MediaList> getMediaListsByLang(String lang) {
 		return mediaListRepository.findByLang(lang);
 	}

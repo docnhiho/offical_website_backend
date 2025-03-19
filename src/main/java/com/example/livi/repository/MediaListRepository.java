@@ -21,4 +21,7 @@ public interface MediaListRepository extends JpaRepository<MediaList, Integer> {
             @Param("typeId") Integer typeId,
             @Param("lang") String lang
     );
+    
+    @Query("SELECT mediaNote from MediaList where id = :id")
+    String findMediaFilter(@Param("id") int id);
 }
